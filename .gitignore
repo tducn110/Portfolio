@@ -1,5 +1,4 @@
 node_modules
-.pnpm-store
 dist
 dist-ssr
 *.local
@@ -8,3 +7,5 @@ dist-ssr
 .DS_Store
 .gemini/
 .vercel
+repomix-output.xml
+*.log

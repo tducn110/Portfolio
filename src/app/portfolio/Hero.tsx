@@ -22,8 +22,7 @@ function Tag({ label, side }: { label: string; side: "source" | "destination" })
 function DataFlowDiagram() {
   return (
     <div
-      className="data-flow reveal"
-      data-motion={motionAttr("reveal")}
+      className="data-flow"
       aria-label={heroContent.flowAriaLabel}
     >
       <div className="flow-lines" aria-hidden>
@@ -124,7 +123,7 @@ export function Hero() {
 
       <DataFlowDiagram />
 
-      <div className="hero-facts reveal" data-motion={motionAttr("reveal")}>
+      <div className="hero-facts">
         {facts.map((fact) => (
           <div key={fact.label}>
             <span>{fact.label}</span>

@@ -46,8 +46,6 @@
 * ContactSection
 * Footer
 * BootScreen
-* ThreeBackgroundLoader
-* ThreeBackground conditional/lazy
 
 ## Current Priorities
 
@@ -76,18 +74,16 @@
 * src/styles/theme.css is large and high-risk.
 * usePortfolioMotion.ts is medium/high complexity.
 * Cursor dot requestAnimationFrame now cancels on cleanup.
-* ThreeBackground.tsx is guarded but performance-sensitive.
 * Several scaffold folders and dependencies are likely unused but not ready for deletion.
-* portfolioMedia.ts has been normalized to avoid known missing public media references.
 * BootScreen destination id mismatch fixed (services → service).
 * BootScreen module list items now use semantic button elements.
 * BootScreen reduced-motion skips GSAP fade and uses instant scroll.
 * Some expected future media assets are still documented but intentionally not referenced yet.
+* Three.js has been removed from the portfolio (no WebGL background anymore).
 
 ## Next Recommended Patch
 
 Recommend one of:
 
-* Three.js WebGL failure fallback (T-010)
 * Scaffold cleanup verification
 * Dependency usage verification

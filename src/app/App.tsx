@@ -11,7 +11,6 @@ import { ProcessSection } from "./portfolio/ProcessSection";
 import { ProjectsSection } from "./portfolio/ProjectsSection";
 import { ServiceSection } from "./portfolio/ServiceSection";
 import { BootScreen } from "./portfolio/BootScreen";
-import { ThreeBackgroundLoader } from "./portfolio/ThreeBackgroundLoader";
 
 export default function App() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -27,7 +26,6 @@ export default function App() {
     >
       <div className="theme-tint-overlay" />
       <BootScreen />
-      <ThreeBackgroundLoader />
       <Nav />
       <main>
         <Hero />

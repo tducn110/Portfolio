@@ -35,14 +35,13 @@ function ProjectAtlasStrip() {
 }
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const isCaseStudy = project.name === "Font of Intent";
+  const isCaseStudy = Boolean(project.featured);
 
   return (
     <article
       className={`project-card reveal ${isCaseStudy ? "case-study-card" : ""}`}
-      data-motion={motionAttr("project-card", "reveal")}
+      data-motion={motionAttr("project-card")}
       data-project-index={index}
-      data-theme-color={project.themeColor}
     >
       <div className="project-index">{String(index + 1).padStart(2, "0")}</div>
       <div className="project-main">
@@ -54,10 +53,10 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           )}
           <span className="project-status-pill">{project.status}</span>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap", marginTop: isCaseStudy ? "16px" : "0" }}>
+        <div className={`project-title-row ${isCaseStudy ? "is-featured" : ""}`}>
           <h3 className={isCaseStudy ? "case-study-title" : ""}>{project.name}</h3>
           {project.link && (
-            <a href={project.link} target="_blank" rel="noreferrer" className="project-link" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', padding: '4px 8px', border: '1px solid var(--color-ink-black)', borderRadius: '999px', textDecoration: 'none', color: 'inherit' }}>
+            <a href={project.link} target="_blank" rel="noreferrer" className="project-link">
               View Source ↗
             </a>
           )}

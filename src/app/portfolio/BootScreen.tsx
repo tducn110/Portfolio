@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import gsap from "gsap";
-import { C, F, Sh } from "../tokens";
+import { C, F } from "../tokens";
 
 const MODULES = [
   { label: "Origin", id: "origin" },
@@ -57,18 +57,6 @@ export function BootScreen() {
     return () => clearInterval(interval);
   }, []);
 
-  useEffect(() => {
-    const handleOpenMenu = () => {
-      setShouldShow(true);
-      setProgress(100);
-      setReadyCount(MODULES.length);
-      setIsReadyToEnter(true);
-      gsap.fromTo(".boot-screen", { opacity: 0 }, { opacity: 1, duration: 0.4 });
-    };
-    window.addEventListener("open-menu", handleOpenMenu);
-    return () => window.removeEventListener("open-menu", handleOpenMenu);
-  }, []);
-
   const completeBoot = useCallback((targetId?: string) => {
     sessionStorage.setItem("portfolio_boot_seen_v4", "true");
 
@@ -117,7 +105,7 @@ export function BootScreen() {
           <a href="https://www.instagram.com/tdu._cn/" target="_blank" rel="noreferrer" className="boot-badge" style={{ textDecoration: 'none', color: 'inherit' }}>
             tdu._cn / Nguyen Tam Duc
           </a>
-          <button className="boot-skip" onClick={() => completeBoot()}>
+          <button className="boot-skip" autoFocus onClick={() => completeBoot()}>
             {isReadyToEnter ? "Enter Portfolio ↵" : "Skip Boot ↵"}
           </button>
         </div>

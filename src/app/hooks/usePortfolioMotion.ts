@@ -30,7 +30,6 @@ function setReducedMotionState(root: HTMLElement) {
       motion("hero-copy"),
       motion("hero-cta"),
       motion("processor"),
-      motion("media-frame"),
       motion("project-card"),
       motion("parallax-h"),
     ].join(", "),
@@ -42,10 +41,6 @@ function setReducedMotionState(root: HTMLElement) {
     },
   );
 
-  gsap.set(motion("process-fill"), { scaleX: 1, scaleY: 1 });
-  root.querySelectorAll(motion("process-step")).forEach((step) => {
-    step.classList.add("is-active");
-  });
 }
 
 function initHeroFlowMotion() {
@@ -162,31 +157,6 @@ function initHorizontalParallax() {
   });
 }
 
-function initSectionParallax() {
-  const sections = gsap.utils.toArray<HTMLElement>(".section-shell");
-  sections.forEach((section) => {
-    const cards = section.querySelectorAll<HTMLElement>(
-      ".feature-card, .service-card, .contact-copy, .contact-panel"
-    );
-    if (!cards.length) return;
-
-    gsap.fromTo(
-      cards,
-      { y: 30 },
-      {
-        y: 0,
-        stagger: 0.08,
-        ease: "power2.out",
-        duration: 0.8,
-        scrollTrigger: {
-          trigger: section,
-          start: "top 78%",
-        },
-      },
-    );
-  });
-}
-
 function initHeroParallaxDepth() {
   const heroSection = document.querySelector(".hero-section");
   if (!heroSection) return;
@@ -212,38 +182,6 @@ function initHeroParallaxDepth() {
       scrub: 0.4,
     },
   });
-}
-
-function initProcessMotion() {
-  const processPanel = document.querySelector<HTMLElement>(motion("process-panel"));
-  const processSteps = gsap.utils.toArray<HTMLElement>(motion("process-step"));
-  if (!processPanel || !processSteps.length) return;
-
-  gsap.fromTo(
-    motion("process-fill"),
-    { scaleX: 1, scaleY: 0 },
-    {
-      scaleX: 1,
-      scaleY: 1,
-      ease: "none",
-      scrollTrigger: {
-        trigger: processPanel,
-        start: "top 72%",
-        end: "bottom 58%",
-        scrub: 0.6,
-        onUpdate: (self) => {
-          const activeIndex = Math.min(
-            processSteps.length - 1,
-            Math.floor(self.progress * processSteps.length),
-          );
-
-          processSteps.forEach((step, index) => {
-            step.classList.toggle("is-active", index <= activeIndex);
-          });
-        },
-      },
-    },
-  );
 }
 
 function initProjectMotion() {
@@ -367,9 +305,7 @@ export function usePortfolioMotion(rootRef: RefObject<HTMLElement>) {
       initHeroFlowMotion();
       initRevealMotion();
       initHorizontalParallax();
-      initSectionParallax();
       initHeroParallaxDepth();
-      initProcessMotion();
       initProjectMotion();
       initCapabilityStripScroll();
       cleanups.push(initNavScrollShadow());

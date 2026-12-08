@@ -21,8 +21,8 @@ export type Project = {
   solution: string;
   role: string;
   stack: string;
-  themeColor?: string;
   link?: string;
+  featured?: boolean;
   status: "shipped" | "experiment" | "prototype" | "refactor";
 };
 
@@ -32,11 +32,6 @@ export type ProcessStep = {
   body: string;
   points: string[];
   icon: "brain" | "layout" | "code" | "refresh";
-};
-
-export type ServiceDetail = {
-  title: string;
-  body: string;
 };
 
 export const navLinks: NavLink[] = [
@@ -107,8 +102,8 @@ export const projects: Project[] = [
     solution: "A streamlined approach to applying intent-based typography, deployed via Vercel for instant preview and performance.",
     role: "Developer",
     stack: "React, Next.js, Vercel, Typography Systems",
-    themeColor: "220 10% 40%", /* slate/gray */
     link: "https://github.com/tducn110/Font-of-Intent",
+    featured: true,
     status: "shipped",
   },
   {
@@ -120,7 +115,6 @@ export const projects: Project[] = [
       "Budgets, wallets, recurring bills, savings goals, analytics, and AI Quick Add connect into one planning-first money system.",
     role: "Team lead, backend, database, architecture",
     stack: "Next.js, TypeScript, Hono, Zod, Supabase PostgreSQL, Drizzle, Turborepo",
-    themeColor: "160 60% 40%", /* green/mint */
     link: "https://finance-for-me-local.vercel.app",
     status: "shipped",
   },
@@ -133,7 +127,6 @@ export const projects: Project[] = [
       "Notes, comfort replies, and supporter moderation create a controlled public wall for emotional expression without judgment.",
     role: "Creator, product flow, frontend, Supabase data layer",
     stack: "React, Supabase, Postgres, RPC flows, moderation states",
-    themeColor: "260 50% 60%", /* lavender/purple */
     link: "https://unsaidwords.vercel.app",
     status: "shipped",
   },
@@ -146,7 +139,6 @@ export const projects: Project[] = [
       "A fast, readable layout that respects the user's time. Clear hierarchy, rules section, and a simple registration flow.",
     role: "Frontend logic, structure, styling",
     stack: "React, responsive design patterns",
-    themeColor: "25 80% 50%", /* orange */
     link: "https://pingball.vercel.app",
     status: "shipped",
   },
@@ -159,7 +151,6 @@ export const projects: Project[] = [
       "A basic system that loads assets, runs a game loop, and handles collisions in the browser.",
     role: "Game loop, canvas rendering, collision math",
     stack: "HTML Canvas, Vanilla JS, RequestAnimationFrame",
-    themeColor: "350 60% 50%", /* red */
     status: "prototype",
   },
 ];
@@ -223,13 +214,6 @@ export const processSteps: ProcessStep[] = [
     ],
     icon: "refresh"
   }
-];
-
-export const trustPoints = [
-  "Product thinking, not only coding",
-  "Fast learning and honest adaptation",
-  "Responsible from idea to delivery",
-  "Comfortable across UI, backend, database, and deployment",
 ];
 
 export type StackLayer = {
