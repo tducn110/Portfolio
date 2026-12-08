@@ -14,7 +14,7 @@ Single-page personal portfolio built with React, Vite, Tailwind CSS and GSAP.
 - `index.html` — page shell, title, favicon, font links.
 - `src/main.tsx` — mounts the app.
 - `src/app/App.tsx` — page layout and section order.
-- `src/app/portfolio/` — one component per section (Hero, Projects, Process, Service, Contact, and so on).
+- `src/app/portfolio/` — one component per section (Hero, Projects, Process, Contact, and so on), grouped in the UI as About, Projects, How I work and Contact.
 - `src/app/content/portfolioContent.ts` — all text and project data. Edit content here.
 - `src/app/hooks/usePortfolioMotion.ts` — GSAP scroll and entrance animations.
 - `src/styles/` — Tailwind entry and the theme stylesheet.

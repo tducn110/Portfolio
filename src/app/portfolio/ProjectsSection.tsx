@@ -1,38 +1,5 @@
-import { projectPipeline, Project, projects } from "../content/portfolioContent";
+import { Project, projects } from "../content/portfolioContent";
 import { motionAttr, SectionHeader } from "./shared";
-
-function ProjectAtlasStrip() {
-  return (
-    <div className="project-atlas-strip reveal" data-motion={motionAttr("atlas-strip", "reveal")}>
-      <h3 className="atlas-title">Current Phase Pipeline</h3>
-      <div className="pipeline-container">
-        <div className="pipeline-line"></div>
-        {projectPipeline.map((step, i) => (
-          <div key={step.step} className={`pipeline-step ${step.active ? "active" : ""}`}>
-            <div className="step-indicator">
-              {step.status === "Completed" ? (
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-              ) : step.active ? (
-                <div className="step-pulse"></div>
-              ) : (
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <polyline points="12 6 12 12 16 14"></polyline>
-                </svg>
-              )}
-            </div>
-            <div className="step-text">
-              <p className="step-name">{step.step}</p>
-              <p className="step-status">{step.status}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const isCaseStudy = Boolean(project.featured);
@@ -97,8 +64,6 @@ export function ProjectsSection() {
         title="Project Atlas."
         body="A catalog of technical experiments, architectural prototypes, and algorithmic investigations. Documenting the iterative process of computational design."
       />
-      
-      <ProjectAtlasStrip />
 
       <div className="project-stack" data-motion={motionAttr("project-stack")}>
         {projects.map((project, index) => (

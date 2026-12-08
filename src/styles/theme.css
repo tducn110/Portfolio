@@ -196,44 +196,7 @@ a:focus-visible {
   background: var(--color-parchment-cream);
 }
 
-/* Announcement and navigation */
-.announcement-bar {
-  display: grid;
-  grid-template-columns: 1fr auto auto;
-  gap: 12px;
-  align-items: center;
-  min-height: 48px;
-  padding: 8px 24px;
-  background: var(--color-ink-black);
-  color: var(--color-parchment-cream);
-  font-size: 13px;
-}
-
-.announcement-bar p {
-  margin: 0;
-  text-align: center;
-}
-
-.announcement-bar button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 32px;
-  padding: 6px 14px;
-  border: 1px solid var(--color-parchment-cream);
-  border-radius: var(--radius-buttons);
-  background: var(--color-parchment-cream);
-  color: var(--color-ink-black);
-  cursor: pointer;
-}
-
-.announcement-bar .announcement-close {
-  justify-content: center;
-  width: 32px;
-  padding: 0;
-  background: transparent;
-  color: var(--color-parchment-cream);
-}
+/* Navigation */
 
 .nav-shell {
   display: grid;
@@ -811,7 +774,7 @@ a:focus-visible {
   gap: 24px;
 }
 
-/* Service and contact */
+/* Contact */
 .contact-panel a,
 .contact-panel span {
   display: flex;
@@ -966,7 +929,6 @@ a:focus-visible {
 .origin-section,
 .projects-section,
 .process-section,
-.service-section,
 .contact-section {
   position: relative;
 }
@@ -1267,17 +1229,11 @@ a:focus-visible {
 }
 
 @media (max-width: 980px) {
-  .announcement-bar {
-    grid-template-columns: 1fr auto;
-  }
+  
 
-  .announcement-bar p {
-    text-align: left;
-  }
+  
 
-  .announcement-bar button:not(.announcement-close) {
-    display: none;
-  }
+  
 
   .nav-shell {
     grid-template-columns: 1fr auto;
@@ -1386,10 +1342,7 @@ a:focus-visible {
     padding: 0 18px;
   }
 
-  .announcement-bar {
-    padding: 8px 18px;
-    font-size: 12px;
-  }
+  
 
   .brand-mark span:last-child {
     display: none;
@@ -1703,14 +1656,12 @@ a:focus-visible {
   }
 }
 
-
 /* ==========================================================================
-   T-STITCH-003: ServiceSection Upgrade
+   Stack architecture
    ========================================================================== */
 
-.service-section {
-  padding-top: 120px;
-  padding-bottom: 80px;
+.stack-block {
+  margin-top: 120px;
 }
 
 /* Stack Architecture */
@@ -1830,309 +1781,9 @@ a:focus-visible {
   background-color: rgba(255,255,255,0.5);
 }
 
-/* Collaboration Protocol */
-.protocol-container {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 48px;
-  padding-top: 80px;
-  margin-top: 80px;
-  border-top: 1px solid var(--color-ink-black);
-}
-
-@media (min-width: 768px) {
-  .protocol-container {
-    grid-template-columns: 5fr 7fr;
-  }
-}
-
-.protocol-intro h2 {
-  font-family: var(--font-untitled-serif);
-  font-size: 40px;
-  color: var(--color-ink-black);
-  margin-bottom: 16px;
-  line-height: 1.2;
-}
-
-.protocol-intro p {
-  font-family: var(--font-abc-diatype-mono);
-  font-size: 14px;
-  color: var(--color-graphite);
-  line-height: 1.5;
-}
-
-.protocol-steps {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-}
-
-.protocol-step-item {
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-}
-
-.step-number {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid var(--color-ink-black);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  margin-top: 4px;
-}
-
-.step-number span {
-  font-family: var(--font-abc-diatype-mono);
-  font-size: 12px;
-  color: var(--color-ink-black);
-}
-
-.step-content h4 {
-  font-family: var(--font-untitled-serif);
-  font-size: 24px;
-  color: var(--color-ink-black);
-  margin-bottom: 8px;
-}
-
-.step-content p {
-  font-family: var(--font-abc-diatype-mono);
-  font-size: 14px;
-  color: var(--color-graphite);
-  line-height: 1.5;
-}
-
-/* Dark CTA Panel */
-.service-cta-panel {
-  background-color: var(--color-ink-black);
-  color: var(--color-parchment-cream);
-  border-radius: 8px;
-  padding: 48px 24px;
-  margin-top: 80px;
-  position: relative;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  box-shadow: 0 0 10px rgba(0,0,0,0.05);
-}
-
-@media (min-width: 768px) {
-  .service-cta-panel {
-    padding: 96px;
-  }
-}
-
-.cta-kicker-wrap {
-  display: flex;
-  flex-direction: column;
-  position: absolute;
-  top: 32px;
-  left: 32px;
-  text-align: left;
-}
-
-.cta-kicker {
-  font-family: var(--font-abc-diatype-mono);
-  font-size: 12px;
-  color: var(--color-parchment-cream);
-}
-
-.cta-subkicker {
-  font-family: var(--font-abc-diatype-mono);
-  font-size: 12px;
-  color: var(--color-warm-stone);
-  margin-top: 4px;
-}
-
-.cta-content {
-  max-width: 600px;
-  margin: 0 auto;
-  margin-top: 64px;
-}
-
-.cta-content h2 {
-  font-family: var(--font-untitled-serif);
-  font-size: 40px;
-  color: var(--color-parchment-cream);
-  margin-bottom: 24px;
-}
-
-.cta-content p {
-  font-family: var(--font-abc-diatype-mono);
-  font-size: 16px;
-  color: var(--color-warm-stone);
-  margin-bottom: 48px;
-  line-height: 1.6;
-}
-
-.cta-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px 32px;
-  background-color: var(--color-parchment-cream);
-  color: var(--color-ink-black);
-  border-radius: 100px;
-  font-family: var(--font-abc-diatype-mono);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  gap: 8px;
-  transition: all 0.3s ease;
-  border: none;
-  cursor: pointer;
-}
-
-.cta-button:hover {
-  background-color: var(--color-lavender-mist);
-}
-
 /* ==========================================================================
    T-STITCH-004: ProjectsSection Laboratory Upgrade
    ========================================================================== */
-
-/* Project Atlas Pipeline */
-.project-atlas-strip {
-  margin-bottom: 64px;
-}
-
-.atlas-title {
-  font-family: var(--font-abc-diatype-mono);
-  font-size: 12px;
-  color: var(--color-warm-stone);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 24px;
-}
-
-.pipeline-container {
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  border: 1px solid var(--color-ink-black);
-  border-radius: 40px;
-  padding: 32px;
-  background-color: var(--color-parchment-cream);
-  gap: 32px;
-}
-
-@media (min-width: 768px) {
-  .pipeline-container {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-  }
-}
-
-.pipeline-line {
-  display: none;
-}
-
-@media (min-width: 768px) {
-  .pipeline-line {
-    display: block;
-    position: absolute;
-    top: 50%;
-    left: 10%;
-    right: 10%;
-    height: 1px;
-    background-color: var(--color-ink-black);
-    z-index: 0;
-  }
-}
-
-.pipeline-step {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  position: relative;
-  z-index: 1;
-  background-color: var(--color-parchment-cream);
-  padding: 0 16px;
-}
-
-@media (min-width: 768px) {
-  .pipeline-step {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-.step-indicator {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid var(--color-ink-black);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--color-ink-black);
-  color: var(--color-parchment-cream);
-}
-
-.pipeline-step.active .step-indicator {
-  width: 40px;
-  height: 40px;
-  border: 2px solid var(--color-ink-black);
-  background-color: var(--color-parchment-cream);
-  color: var(--color-ink-black);
-  box-shadow: 0 0 0 4px var(--color-lavender-mist);
-}
-
-.pipeline-step:not(.active) .step-indicator:has(circle) {
-  background-color: transparent;
-  color: var(--color-warm-stone);
-  border-color: var(--color-warm-stone);
-  border-style: dashed;
-}
-
-.step-pulse {
-  width: 12px;
-  height: 12px;
-  background-color: var(--color-ink-black);
-  border-radius: 50%;
-  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .step-pulse {
-    animation: none;
-  }
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: .5; }
-}
-
-.step-name {
-  font-family: var(--font-abc-diatype-mono);
-  font-size: 12px;
-  color: var(--color-ink-black);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-weight: bold;
-}
-
-.pipeline-step:not(.active) .step-text .step-name {
-  color: var(--color-warm-stone);
-  font-weight: normal;
-}
-
-.step-status {
-  font-family: var(--font-abc-diatype-mono);
-  font-size: 12px;
-  color: var(--color-warm-stone);
-  margin-top: 4px;
-}
-
-.pipeline-step.active .step-status {
-  color: var(--color-ink-black);
-}
 
 /* Project Card Status Pill & Case Study Mods */
 .project-meta-top {

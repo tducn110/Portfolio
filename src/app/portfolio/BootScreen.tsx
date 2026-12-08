@@ -1,14 +1,9 @@
 import { useState, useEffect, useCallback } from "react";
 import gsap from "gsap";
 import { C, F } from "../tokens";
+import { navLinks } from "../content/portfolioContent";
 
-const MODULES = [
-  { label: "Origin", id: "origin" },
-  { label: "Projects", id: "projects" },
-  { label: "Process", id: "process" },
-  { label: "Service", id: "service" },
-  { label: "Contact", id: "contact" },
-];
+const MODULES = navLinks.map(({ label, href }) => ({ label, id: href.slice(1) }));
 
 export function BootScreen() {
   const [shouldShow, setShouldShow] = useState(false);

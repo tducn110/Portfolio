@@ -104,9 +104,9 @@ export function Hero() {
             type="button"
             className="button button-ghost hero-cta"
             data-motion={motionAttr("hero-cta")}
-            onClick={() => scrollToTarget(heroContent.actions.service.href)}
+            onClick={() => scrollToTarget(heroContent.actions.contact.href)}
           >
-            {heroContent.actions.service.label}
+            {heroContent.actions.contact.label}
           </button>
           <a
             className="button button-link hero-cta"

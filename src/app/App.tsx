@@ -9,7 +9,6 @@ import { Nav } from "./portfolio/Nav";
 import { OriginSection } from "./portfolio/OriginSection";
 import { ProcessSection } from "./portfolio/ProcessSection";
 import { ProjectsSection } from "./portfolio/ProjectsSection";
-import { ServiceSection } from "./portfolio/ServiceSection";
 import { BootScreen } from "./portfolio/BootScreen";
 
 export default function App() {
@@ -28,11 +27,14 @@ export default function App() {
       <BootScreen />
       <Nav />
       <main>
+        {/* About */}
         <Hero />
         <OriginSection />
+        {/* Projects */}
         <ProjectsSection />
+        {/* How I work */}
         <ProcessSection />
-        <ServiceSection />
+        {/* Contact (with Footer) */}
         <ContactSection />
       </main>
       <Footer />

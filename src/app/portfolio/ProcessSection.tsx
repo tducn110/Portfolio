@@ -1,6 +1,7 @@
 import { BrainCircuit, LayoutTemplate, Code2, RefreshCcw, Check } from "lucide-react";
 import { ProcessStep, processSteps } from "../content/portfolioContent";
 import { motionAttr, SectionHeader } from "./shared";
+import { StackArchitecture } from "./StackArchitecture";
 
 const phaseIcons = {
   brain: BrainCircuit,
@@ -67,6 +68,8 @@ export function ProcessSection() {
           <ProcessCard key={step.title} step={step} index={index} />
         ))}
       </div>
+
+      <StackArchitecture />
     </section>
   );
 }

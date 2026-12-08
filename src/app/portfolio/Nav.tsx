@@ -1,31 +1,7 @@
 import { useState } from "react";
-import { Github, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { navLinks } from "../content/portfolioContent";
 import { ButtonArrow, scrollToTarget } from "./shared";
-
-function Announcement() {
-  const [visible, setVisible] = useState(true);
-
-  if (!visible) return null;
-
-  return (
-    <div className="announcement-bar">
-      <p>Open to internships, portfolio builds, and product-minded web work.</p>
-      <button type="button" onClick={() => scrollToTarget("#contact")}>
-        Start a brief
-        <ButtonArrow />
-      </button>
-      <button
-        type="button"
-        aria-label="Dismiss announcement"
-        className="announcement-close"
-        onClick={() => setVisible(false)}
-      >
-        <X aria-hidden size={15} strokeWidth={1.8} />
-      </button>
-    </div>
-  );
-}
 
 export function Nav() {
   const [open, setOpen] = useState(false);
@@ -41,7 +17,6 @@ export function Nav() {
       data-component="Nav"
       data-file="src/app/portfolio/Nav.tsx"
     >
-      <Announcement />
       <nav className="nav-shell" aria-label="Primary navigation">
         <button type="button" className="brand-mark" onClick={() => go("#hero")}>
           <span className="brand-symbol">NTD</span>
@@ -57,8 +32,6 @@ export function Nav() {
         </div>
 
         <div className="nav-actions">
-
-
           <button
             type="button"
             className="button button-filled"
@@ -91,7 +64,6 @@ export function Nav() {
               {link.label}
             </button>
           ))}
-
         </div>
       )}
     </header>

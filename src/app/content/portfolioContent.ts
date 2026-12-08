@@ -35,10 +35,9 @@ export type ProcessStep = {
 };
 
 export const navLinks: NavLink[] = [
-  { label: "Origin", href: "#origin" },
+  { label: "About", href: "#hero" },
   { label: "Projects", href: "#projects" },
-  { label: "Process", href: "#process" },
-  { label: "Service", href: "#service" },
+  { label: "How I work", href: "#process" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -155,20 +154,6 @@ export const projects: Project[] = [
   },
 ];
 
-export type PipelineStep = {
-  step: string;
-  status: string;
-  active?: boolean;
-};
-
-export const projectPipeline: PipelineStep[] = [
-  { step: "Understand", status: "Completed" },
-  { step: "Shape", status: "Completed" },
-  { step: "Build", status: "In Progress (68%)", active: true },
-  { step: "Refactor", status: "Pending" }
-];
-
-
 export const processSteps: ProcessStep[] = [
   {
     label: "PHASE 01",
@@ -248,35 +233,6 @@ export const stackLayers: StackLayer[] = [
   }
 ];
 
-export type ProtocolStep = {
-  step: string;
-  title: string;
-  body: string;
-};
-
-export const collaborationProtocol: ProtocolStep[] = [
-  {
-    step: "01",
-    title: "Discovery Brief",
-    body: "A comprehensive discussion outlining architecture decisions, stack selection, and scalability models before writing a single line of code.",
-  },
-  {
-    step: "02",
-    title: "Structure & Prototype",
-    body: "Mapping out the user flow and database schema. Building a clickable shell to validate assumptions early.",
-  },
-  {
-    step: "03",
-    title: "Build & Refactor",
-    body: "Shipping functional features iteratively. Cleaning the codebase continuously to maintain structural integrity.",
-  },
-  {
-    step: "04",
-    title: "Production Handoff",
-    body: "Thorough editorial-grade documentation covering codebase structure, deployment pipelines, and API references for internal maintenance.",
-  }
-];
-
 export const heroContent = {
   flowAriaLabel: "Product building flow diagram",
   processorLabel: "Normalize",
@@ -289,9 +245,9 @@ export const heroContent = {
       label: "View Projects",
       href: "#projects",
     },
-    service: {
+    contact: {
       label: "Work With Me",
-      href: "#service",
+      href: "#contact",
     },
     github: {
       label: "GitHub",
@@ -300,19 +256,9 @@ export const heroContent = {
   },
 } as const;
 
-export const serviceSectionContent = {
-  stackTitle: "The Stack Architecture",
-  stackKicker: "01 // STRUCTURAL OVERVIEW",
-  protocolTitle: "Collaboration Protocol.",
-  protocolBody: "My process is structured, transparent, and driven by continuous delivery. I work closely with you to understand the problem before building the solution.",
-} as const;
-
-export const serviceCta = {
-  kicker: "NTD TECHNICAL EDITORIAL",
-  title: "Start a Project.",
-  body: "I am open to new full-stack development projects. Tell me what you want to build, and I can help turn your idea into a clean interactive web experience.",
-  buttonLabel: "Project Inquiry",
-  buttonHref: "#contact"
+export const stackContent = {
+  title: "The Stack Architecture",
+  kicker: "01 // STRUCTURAL OVERVIEW",
 } as const;
 
 export const contactSectionContent = {

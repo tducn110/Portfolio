@@ -41,8 +41,7 @@
 * Hero
 * OriginSection
 * ProjectsSection
-* ProcessSection
-* ServiceSection
+* ProcessSection (includes StackArchitecture)
 * ContactSection
 * Footer
 * BootScreen
