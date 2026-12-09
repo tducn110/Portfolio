@@ -1,7 +1,7 @@
-import { GraduationCap, GitBranch, PenLine } from "lucide-react";
+import { Users, Gauge, Boxes } from "lucide-react";
 import { stats } from "../content/portfolioContent";
 
-const icons = { repo: GitBranch, post: PenLine, gpa: GraduationCap };
+const icons = { teams: Users, services: Boxes, speed: Gauge };
 
 export function StatsBand() {
   return (

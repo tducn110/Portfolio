@@ -1,10 +1,11 @@
 import { ArrowRight } from "lucide-react";
 import { hero } from "../content/portfolioContent";
+import { Link } from "../router";
 
 export function Hero() {
   return (
     <section id="top" className="hero">
-      <img className="hero-art" src="/hero-art.webp" alt="" fetchPriority="high" />
+      <img className="hero-art" src="/hero-art.webp" alt="" />
       <div className="hero-copy">
         <p className="badge">
           <i aria-hidden="true" />
@@ -23,9 +24,9 @@ export function Hero() {
           <a className="btn btn-primary" href={hero.primary.href}>
             {hero.primary.label} <ArrowRight aria-hidden size={16} />
           </a>
-          <a className="btn btn-secondary" href={hero.secondary.href} target="_blank" rel="noreferrer">
+          <Link className="btn btn-secondary" href={hero.secondary.href}>
             {hero.secondary.label}
-          </a>
+          </Link>
         </div>
       </div>
     </section>

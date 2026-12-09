@@ -1,0 +1,95 @@
+% Build: pdflatex cv.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.4cm,top=1.2cm,bottom=1.2cm]{geometry}
+\usepackage{enumitem,titlesec,xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Nguyen Tam Duc - CV},pdfauthor={Nguyen Tam Duc}}
+\input{glyphtounicode}
+\pdfgentounicode=1 % keeps text selectable and readable by applicant tracking systems
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\raggedright % left-aligned text, no stretched word spacing
+\titleformat{\section}{\large\scshape}{}{0pt}{}[\vspace{-4pt}\titlerule]
+\titlespacing*{\section}{0pt}{9pt}{5pt}
+\setlist[itemize]{leftmargin=14pt,itemsep=1.5pt,parsep=0pt,topsep=2pt}
+
+% \role{organisation or project}{date}{role or stack}{place or link}
+\newcommand{\role}[4]{%
+  \textbf{#1}\hfill #2\par
+  \textit{\small #3}\hfill{\small #4}\par}
+\newcommand{\link}[1]{\href{https://#1}{#1}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Nguyen Tam Duc}\par\vspace{4pt}
+  {\small Da Nang, Vietnam $\cdot$ (+84) 936 139 352 $\cdot$
+  \href{mailto:n.tduc011006dn@gmail.com}{n.tduc011006dn@gmail.com} $\cdot$
+  \link{nguyentamduc.vercel.app} $\cdot$ \link{github.com/tducn110}}
+\end{center}
+
+\section{Education}
+\role{VNUK Institute for Research and Executive Education, University of Danang}{Expected 2028}
+     {B.S. in Computer Science \& Engineering}{Da Nang, Vietnam}
+\begin{itemize}
+  \item GPA 3.66/4.0 $\cdot$ Academic Merit Scholarship (2024-2025, 2025-2026) $\cdot$ IELTS 6.0
+\end{itemize}
+
+\section{Experience}
+\role{Papagroup Technology}{Jun 2026 - Oct 2026}{Game Developer Intern}{Da Nang, Vietnam}
+\begin{itemize}
+  \item Built and shipped 12 mobile web games with React, TypeScript and PixiJS on the Wink platform, wiring in its SDK for app lifecycle, language, scores and leaderboards.
+  \item Fixed silent audio on iOS Safari with the Web Audio API and cut music files to 32\,kbps mono.
+  \item Removed frame drops and crashes on phones by reusing sprites and particles, freeing WebGL memory on resize, and falling back to WebGL where WebGPU crashed.
+\end{itemize}
+\vspace{2pt}
+\role{Unsaid Words, Shared Hearts}{May 2026 - Jun 2026}{Freelance Web Developer, university event}{\link{vnukunsaidwords.vercel.app}}
+\begin{itemize}
+  \item Built an anonymous letter-sharing site with a public wall and moderation dashboard (React, Supabase).
+\end{itemize}
+
+\section{Projects}
+\role{Expiry: food inventory with photo-based expiry scanning}{Oct 2026 - Dec 2026}
+     {Team Lead (3 people) $\cdot$ React, Express, MySQL, Python, FastAPI, Docker}{\link{github.com/tducn011/expiry}}
+\begin{itemize}
+  \item Designed the system: a React app, an Express API that is the only writer to MySQL, and a separate Python scan service, kept in sync by an OpenAPI contract and CI checks.
+  \item Replaced manual date entry with a scan pipeline that reads expiry dates from photos and barcodes (YOLO, OCR).
+\end{itemize}
+\vspace{2pt}
+\role{CineVerse: movie streaming platform}{Oct 2026 - Dec 2026}
+     {Backend Developer (team of 4) $\cdot$ Rust, Node.js, PostgreSQL, Docker}{\link{github.com/tducn110/ARCHITECT-CHECK}}
+\begin{itemize}
+  \item Split a Node.js monolith into six services (gateway, identity, catalog, activity, playback, payment).
+  \item Wrote the Rust payment service with SePay webhook verification, VietQR codes and a transactional outbox; closed VIP paywall bypasses.
+\end{itemize}
+\vspace{2pt}
+\role{ECDR: faster sensor inference for edge AI}{Oct 2026 - Dec 2026}
+     {Independent Research, supervised by Tran The Vu $\cdot$ Python, PyTorch}{\link{github.com/tducn110/ecdr-sensor-inference}}
+\begin{itemize}
+  \item Tested whether a sensor activity model (1D-CNN, 89\% accuracy) can safely skip work on overlapping windows: 15 methods on 5,053 test windows.
+  \item Showed it gives no real CPU speedup (exact reuse ran 5.6$\times$ slower) and wrote up the negative result in a 59-page report and a blog series.
+\end{itemize}
+\vspace{2pt}
+\role{Caro AI: Gomoku engine with search and reinforcement learning}{Aug 2026 - Nov 2026}
+     {Solo $\cdot$ Rust, WebAssembly, TypeScript, PyTorch}{\link{carogame-five.vercel.app}}
+\begin{itemize}
+  \item Wrote an Alpha-Beta search engine in Rust that runs in the browser through WebAssembly; 16.9$\times$ faster than the same search in TypeScript.
+  \item Trained a PyTorch policy/value network on 2.9M positions to 82\% top-3 accuracy, then added MCTS self-play.
+\end{itemize}
+\vspace{2pt}
+\role{Finance Tracker V3: personal budgeting app}{Apr 2026 - May 2026}
+     {Team Lead (3 people) $\cdot$ Next.js, Hono, PostgreSQL, Drizzle, Firebase Auth}{\link{finance-for-me-local.vercel.app}}
+\begin{itemize}
+  \item Designed the monorepo and a 14-table PostgreSQL schema, and built Gemini-powered quick entry that turns ``Breakfast 35k'' into a categorized expense.
+\end{itemize}
+
+\section{Skills}
+\textbf{Languages:} TypeScript, JavaScript, Python, Rust, SQL\par
+\textbf{Web:} React, Next.js, Node.js, Express, Hono, FastAPI, Tailwind CSS, PixiJS, Three.js\par
+\textbf{AI and data:} PyTorch, Gemini API, PostgreSQL, MySQL, Supabase\par
+\textbf{Tools:} Docker, Git/GitHub, Vercel
+
+\end{document}

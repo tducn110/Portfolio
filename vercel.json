@@ -1,3 +1,4 @@
 {
-  "name": "nguyen-tam-duc-portfolio"
+  "name": "nguyen-tam-duc-portfolio",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

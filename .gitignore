@@ -9,5 +9,3 @@ dist-ssr
 .vercel
 repomix-output.xml
 *.log
-cv/
-ROADMAP.md
