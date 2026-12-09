@@ -1,11 +1,13 @@
-% Build: pdflatex cv.tex
+% Build: npm run cv  (writes public/Nguyen_Tam_Duc_CV.pdf, served at /Nguyen_Tam_Duc_CV.pdf)
 \documentclass[10pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[margin=1.4cm,top=1.2cm,bottom=1.2cm]{geometry}
 \usepackage{enumitem,titlesec,xcolor}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Nguyen Tam Duc - CV},pdfauthor={Nguyen Tam Duc}}
+\hypersetup{pdftitle={Nguyen Tam Duc - CV},pdfauthor={Nguyen Tam Duc},
+  pdfsubject={Software Engineer Intern (AI / Full-stack)},
+  pdfkeywords={Software Engineer Intern, AI, Full-stack, TypeScript, React, Python, PyTorch, Rust}}
 \input{glyphtounicode}
 \pdfgentounicode=1 % keeps text selectable and readable by applicant tracking systems
 
@@ -26,7 +28,7 @@
 
 \begin{center}
   {\LARGE\bfseries Nguyen Tam Duc}\par\vspace{4pt}
-  {\small Da Nang, Vietnam $\cdot$ (+84) 936 139 352 $\cdot$
+  {\small Da Nang, Vietnam $\cdot$ +84 936 139 352 $\cdot$
   \href{mailto:n.tduc011006dn@gmail.com}{n.tduc011006dn@gmail.com} $\cdot$
   \link{nguyentamduc.vercel.app} $\cdot$ \link{github.com/tducn110}}
 \end{center}
@@ -69,8 +71,8 @@
 \role{ECDR: faster sensor inference for edge AI}{Oct 2026 - Dec 2026}
      {Independent Research, supervised by Tran The Vu $\cdot$ Python, PyTorch}{\link{github.com/tducn110/ecdr-sensor-inference}}
 \begin{itemize}
-  \item Tested whether a sensor activity model (1D-CNN, 89\% accuracy) can safely skip work on overlapping windows: 15 methods on 5,053 test windows.
-  \item Showed it gives no real CPU speedup (exact reuse ran 5.6$\times$ slower) and wrote up the negative result in a 59-page report and a blog series.
+  \item Evaluated 15 methods on 5,053 test windows to find out whether a sensor activity model (1D-CNN, 89\% accuracy) can safely skip work on overlapping windows.
+  \item Found no real CPU speedup (exact reuse ran 5.6$\times$ slower) and documented the negative result in a 59-page report and a blog series.
 \end{itemize}
 \vspace{2pt}
 \role{Caro AI: Gomoku engine with search and reinforcement learning}{Aug 2026 - Nov 2026}

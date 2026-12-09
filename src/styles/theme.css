@@ -126,7 +126,9 @@ body {
   background: var(--red-bright);
 }
 .site-nav span[aria-disabled] { color: var(--ink-2); cursor: default; }
-.hire { margin-left: auto; min-height: 44px; }
+.cv-link { margin-left: auto; min-height: 44px; }
+.cv-link:hover svg { transform: translateY(2px); }
+.hire { min-height: 44px; }
 /* Hero */
 .hero {
   position: relative;

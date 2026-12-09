@@ -10,6 +10,7 @@ export const site = {
   github: "https://github.com/tducn110",
   blog: "https://tducn.vercel.app",
   location: "Da Nang, Vietnam",
+  cv: "/Nguyen_Tam_Duc_CV.pdf", // built from cv/latex/cv.tex by `npm run cv`
 } as const;
 
 export const navLinks: NavLink[] = [
@@ -108,5 +109,6 @@ export const contactLinks = [
   { label: "Email", value: site.email, href: `mailto:${site.email}` },
   { label: "GitHub", value: "github.com/tducn110", href: site.github },
   { label: "Blog", value: "tducn.vercel.app", href: site.blog },
+  { label: "CV", value: "Download PDF", href: site.cv },
   { label: "Location", value: site.location },
 ] as { label: string; value: string; href?: string }[];

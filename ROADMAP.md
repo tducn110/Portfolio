@@ -163,6 +163,7 @@ User did not accept the current build: it has UI bugs. Order set by the user: ge
 - [x] CV rebuilt to a standard intern resume layout (2026-12-09, user: current CV looks odd): Education, Experience, Projects, Skills; no summary; plain left-aligned text, short project headings, links shown as text, plainer bullets; same facts, one page. Evidence: `cv/latex/cv.tex` rewritten, `pdflatex` one page with no Overfull/Underfull vbox, rendered at 110 dpi with no orphan words, `pdftotext -layout` keeps all 7 date ranges, 8 visible links return 200, no new figure (only 89% rounded from 89.05%); previous version kept in the scratchpad; not yet accepted by the user
 - [x] Whole project on GitHub for Claude cloud (2026-12-09, user chose: public repo, phone number kept, push to main which deploys): `cv/` and `ROADMAP.md` no longer ignored (`.gitignore`); typecheck and build pass; this commit
 - [x] GPA 3.66/4.0 computed from the VNUK transcript (97 credits, 34 graded courses); CV set to 3.66 (`cv/latex/cv.tex` line 48, PDF re-checked). Site shows 3.7, which is the same value rounded.
+- [x] CV made a working deliverable (2026-12-09, user: "make it complete, the way a real CV works"): one source `cv/latex/cv.tex`, one output `public/Nguyen_Tam_Duc_CV.pdf` served at `/Nguyen_Tam_Duc_CV.pdf`; outdated `cv/CV_Nguyen_Tam_Duc.pdf/.docx` (96% win rate, GPA 3.6, Jul-Sep, AgentMesh) and `cv/latex/cv.pdf` removed (still in git history); `npm run cv` (`scripts/build-cv.sh`: one page, no overfull boxes, reproducible); CI `.github/workflows/cv.yml` fails if the committed PDF text differs from the source; CV link in header and Contact; PDF subject/keywords; phone in international format; ECDR bullets lead with verbs. Evidence: build twice gives the same md5; `vite preview` serves the PDF as application/pdf; Chrome 1440px header and Contact screenshots, no console errors; typecheck and build pass
 
 ---
 
@@ -175,6 +176,7 @@ User did not accept the current build: it has UI bugs. Order set by the user: ge
 
 ## Change log
 
+- 2026-12-09: CV is one source and one served PDF, with build script, CI check and site links.
 - 2026-12-08: roadmap created; Feature 1 built and checked.
 - 2026-12-09: Home and /work checked at 1280 and 1920px, no overflow.
 - 2026-12-09: Home now one scrolling page (sections + anchor nav); repos audited after the user made them public.

@@ -9,6 +9,7 @@ npm only (`package-lock.json`).
 - `npm run dev`
 - `npm run typecheck`
 - `npm run build`
+- `npm run cv`: builds `cv/latex/cv.tex` into `public/Nguyen_Tam_Duc_CV.pdf` (needs pdflatex; fails unless one page). Commit the PDF with the source; CI (`.github/workflows/cv.yml`) fails if they differ.
 
 There is no test suite. Verify UI changes in a browser at desktop widths (1280 to 1920). Phone layout is deferred by the user (web first); `body` has `min-width: 1100px`.
 
@@ -21,4 +22,5 @@ There is no test suite. Verify UI changes in a browser at desktop widths (1280 t
 - `src/app/content/portfolioContent.ts`: site info, hero, stats, page titles, process steps, About and Contact content.
 - `src/styles/theme.css`: all styling (tokens at the top, one 8px `--space-*` scale). Parallax exists only on `.hero-art` (CSS scroll-driven); report any new parallax to the user.
 - Hero artwork is one pre-composed image, `public/hero-art.webp` (portrait, red shape, ring, label), cropped from the 957px-wide concept image, then denoised and upscaled 2x (1914x1156); detail is limited by that source, a higher-resolution original is the real fix.
+- CV: source `cv/latex/cv.tex`, the only PDF is `public/Nguyen_Tam_Duc_CV.pdf` (site path `site.cv`, linked from the header and Contact). Keep CV facts in step with `works.ts` and `portfolioContent.ts`.
 - Rule from the user: no descriptions unless needed (types are short labels, not sentences).

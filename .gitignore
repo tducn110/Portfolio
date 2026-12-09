@@ -9,3 +9,7 @@ dist-ssr
 .vercel
 repomix-output.xml
 *.log
+# LaTeX build files
+*.aux
+*.out
+*.synctex.gz

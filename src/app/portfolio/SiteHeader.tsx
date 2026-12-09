@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 import { navLinks, site } from "../content/portfolioContent";
 import { Link, usePath } from "../router";
 
@@ -42,6 +42,9 @@ export function SiteHeader() {
         ))}
       </nav>
 
+      <a className="btn btn-secondary cv-link" href={site.cv} target="_blank" rel="noreferrer">
+        CV <Download aria-hidden size={16} />
+      </a>
       <Link className="btn btn-primary hire" href="/#contact">
         Hire me <ArrowUpRight aria-hidden size={16} />
       </Link>
