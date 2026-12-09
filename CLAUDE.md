@@ -14,13 +14,9 @@ There is no test suite. Verify UI changes in a browser, desktop and below 980px.
 
 ## Where things live
 
-- `src/app/App.tsx`: section order, in four groups: About (Hero, Origin), Projects, How I work (Process, StackArchitecture), Contact (with Footer).
-- `src/app/portfolio/`: one component per section; `shared.tsx` has `SectionHeader`, `scrollToTarget`, `motionAttr`.
-- `src/app/content/portfolioContent.ts`: text and project data. Some strings are still hardcoded in section components.
-- `src/app/hooks/usePortfolioMotion.ts`: all scroll and entrance animation.
-- `src/styles/theme.css`: nearly all styling, one large file.
-
-## Coupling to check when moving or renaming UI
-
-- Animations select by `data-motion` attributes and by the classes `.hero-section`, `.hero-facts`, `.data-flow`, `.capability-strip`, `.site-header`.
-- Section ids are repeated in `navLinks` (content file; Footer and BootScreen derive from it), `Nav.tsx` and hero hrefs.
+- Redesign follows `design.md` (root), one desktop frame at a time. Built: Home. Pending: Process, About, Contact (their nav items are disabled).
+- `src/app/App.tsx`: Home = `SiteHeader`, `Hero`, `StatsBand`, `WorkSection`.
+- `src/app/portfolio/`: one component per block.
+- `src/app/content/portfolioContent.ts`: all Home text and project data; `processSteps`, `stackLayers`, contact and footer content are kept for the pending frames.
+- `src/styles/theme.css`: all styling (tokens at the top).
+- Hero artwork is one pre-composed image, `public/hero-art.webp` (portrait, red shape, ring, label), cropped from the concept image at 957x578; it is soft above ~1000px wide.

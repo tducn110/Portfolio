@@ -1,17 +1,8 @@
 export type NavLink = {
   label: string;
   href: string;
-};
-
-export type HeroFact = {
-  label: string;
-  value: string;
-};
-
-export type BuildCard = {
-  icon: "layers" | "database" | "pen";
-  title: string;
-  body: string;
+  /** false until that frame is built */
+  ready: boolean;
 };
 
 export type Project = {
@@ -34,64 +25,38 @@ export type ProcessStep = {
   icon: "brain" | "layout" | "code" | "refresh";
 };
 
+export const site = {
+  brand: "duc",
+  email: "n.tduc011006dn@gmail.com",
+  github: "https://github.com/tducn110",
+} as const;
+
 export const navLinks: NavLink[] = [
-  { label: "About", href: "#hero" },
-  { label: "Projects", href: "#projects" },
-  { label: "How I work", href: "#process" },
-  { label: "Contact", href: "#contact" },
+  { label: "Work", href: "#work", ready: true },
+  { label: "Process", href: "#process", ready: false },
+  { label: "About", href: "#about", ready: false },
+  { label: "Contact", href: "#contact", ready: false },
 ];
 
-export const facts: HeroFact[] = [
-  { label: "GPA", value: "3.7 / 4.0" },
-  { label: "Base", value: "Da Nang, Viet Nam" },
-  { label: "Focus", value: "Full-stack product building" },
-  { label: "Stack", value: "TypeScript, React, Next.js, Supabase" },
-];
+export const hero = {
+  badge: "Full-stack Builder",
+  title: ["I build things", "people come", "back to"],
+  body: "Computer Science student in Da Nang. I turn rough ideas into working products, from the first user flow to deployed code.",
+  primary: { label: "View selected work", href: "#work" },
+  secondary: { label: "See my GitHub", href: site.github },
+} as const;
 
-export const sourceTags = [
-  "Rough idea",
-  "User story",
-  "UI flow",
-  "Database",
-  "API contract",
-  "Test cases",
-  "AI notes",
-];
+// Sourced from ROADMAP.md (Feature 3 inventory, 2026-12-08); owner must confirm before publishing.
+export const stats = [
+  { icon: "repo", value: "51", label: "own repositories on GitHub" },
+  { icon: "post", value: "17", label: "blog posts written" },
+  { icon: "gpa", value: "3.66", label: "GPA out of 4.0 at VNUK" },
+] as const;
 
-export const destinationTags = [
-  "Full-stack app",
-  "Portfolio site",
-  "Event launch",
-  "Support wall",
-  "Game prototype",
-];
-
-export const buildCards: BuildCard[] = [
-  {
-    icon: "layers",
-    title: "Origin",
-    body: "I started with small, real projects — a student event landing page, an anonymous support wall, a finance tool, and an early game prototype. The point was never polish first. It was learning how to turn uncertainty into a working first version, then improving from there.",
-  },
-  {
-    icon: "database",
-    title: "System Thinking",
-    body: "A usable product needs more than a screen. I think through user flow, schema design, API structure, validation, testing, deployment, and the refactor that makes the next version easier. Every layer connects.",
-  },
-  {
-    icon: "pen",
-    title: "Story And Structure",
-    body: "I believe everyone has their own strength. A good portfolio should make those strengths visible — showing progress, decisions, projects, and the kind of problems a person can solve. That's why I build them.",
-  },
-];
-
-export const capabilities = [
-  "Full-stack web apps",
-  "Portfolio websites",
-  "Finance tools",
-  "Event landing pages",
-  "Emotional web spaces",
-  "Game-inspired interfaces",
-];
+export const work = {
+  eyebrow: "Selected work",
+  title: "Projects, described the way I would explain them over coffee",
+} as const;
 
 export const projects: Project[] = [
   {
@@ -232,34 +197,6 @@ export const stackLayers: StackLayer[] = [
     techs: ["Vercel", "GitHub Actions", "Docker", "AWS"],
   }
 ];
-
-export const heroContent = {
-  flowAriaLabel: "Product building flow diagram",
-  processorLabel: "Normalize",
-  processorStatuses: ["Event", "Ingest", "Route", "Refactor"],
-  eyebrow: "CSE student / full-stack builder / AI-assisted workflow",
-  titleLines: ["I shape rough ideas into", "products people can use."],
-  body: "I'm Nguyen Tam Duc — a Computer Science and Engineering student from Da Nang. I may not know everything deeply at first, but I start moving early, learn fast, adapt, and build until the product works.",
-  actions: {
-    projects: {
-      label: "View Projects",
-      href: "#projects",
-    },
-    contact: {
-      label: "Work With Me",
-      href: "#contact",
-    },
-    github: {
-      label: "GitHub",
-      href: "https://github.com/tducn110",
-    },
-  },
-} as const;
-
-export const stackContent = {
-  title: "The Stack Architecture",
-  kicker: "01 // STRUCTURAL OVERVIEW",
-} as const;
 
 export const contactSectionContent = {
   eyebrow: "Contact",
