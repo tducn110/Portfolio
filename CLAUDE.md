@@ -22,5 +22,5 @@ There is no test suite. Verify UI changes in a browser at desktop widths (1280 t
 - `src/app/content/portfolioContent.ts`: site info, hero, stats, page titles, process steps, About and Contact content.
 - `src/styles/theme.css`: all styling (tokens at the top, one 8px `--space-*` scale). Parallax exists only on `.hero-art` (CSS scroll-driven); report any new parallax to the user.
 - Hero artwork is one pre-composed image, `public/hero-art.webp` (portrait, red shape, ring, label), cropped from the 957px-wide concept image, then denoised and upscaled 2x (1914x1156); detail is limited by that source, a higher-resolution original is the real fix.
-- CV: source `cv/latex/cv.tex`, the only PDF is `public/Nguyen_Tam_Duc_CV.pdf` (site path `site.cv`, linked from the header and Contact). Keep CV facts in step with `works.ts` and `portfolioContent.ts`.
+- CV: source `cv/latex/cv.tex`, the only PDF is `public/Nguyen_Tam_Duc_CV.pdf` (site path `site.cv`, linked from the header and Contact). Google Docs copy of the CV (same text, one A4 page): https://docs.google.com/document/d/1U9fo1P6p3P7JhTswc9iQixdMVqISoVioiOD4Szfv6Hw/edit; it is not generated, so update it by hand when `cv.tex` changes. Keep CV facts in step with `works.ts` and `portfolioContent.ts`.
 - Rule from the user: no descriptions unless needed (types are short labels, not sentences).

@@ -176,6 +176,7 @@ User did not accept the current build: it has UI bugs. Order set by the user: ge
 
 ## Change log
 
+- 2026-12-09: Google Docs copy of the CV (one A4 page, same words as the PDF): https://docs.google.com/document/d/1U9fo1P6p3P7JhTswc9iQixdMVqISoVioiOD4Szfv6Hw/edit
 - 2026-12-09: CV is one source and one served PDF, with build script, CI check and site links.
 - 2026-12-08: roadmap created; Feature 1 built and checked.
 - 2026-12-09: Home and /work checked at 1280 and 1920px, no overflow.
