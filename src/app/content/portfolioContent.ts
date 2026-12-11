@@ -100,7 +100,7 @@ export const about = {
   ],
   skills: [
     { label: "Languages", items: ["TypeScript", "JavaScript", "Python", "Rust", "SQL"] },
-    { label: "Frameworks", items: ["React", "Next.js", "Node.js", "Express", "Hono", "FastAPI", "Tailwind CSS", "PixiJS", "Three.js"] },
+    { label: "Frameworks", items: ["React", "Next.js", "Node.js", "Express", "Hono", "FastAPI", "PixiJS"] },
     { label: "Data, AI and tools", items: ["PostgreSQL", "MySQL", "Supabase", "PyTorch", "Gemini API", "Docker", "Git/GitHub", "Vercel"] },
   ],
 } as const;
