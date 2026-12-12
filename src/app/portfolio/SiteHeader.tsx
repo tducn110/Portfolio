@@ -10,6 +10,7 @@ export function SiteHeader() {
   const onHome = path !== "/work";
   const [section, setSection] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [hireVisible, setHireVisible] = useState(false);
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
@@ -18,6 +19,8 @@ export function SiteHeader() {
   useEffect(() => {
     const spy = () => {
       setScrolled(scrollY > 8);
+      const footerTop = document.querySelector(".site-footer")?.getBoundingClientRect().top ?? Infinity;
+      setHireVisible(scrollY > 120 && footerTop > innerHeight - 24);
       if (!onHome) return;
       const line = innerHeight / 3;
       const current = ids.filter((id) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= line);
@@ -47,9 +50,15 @@ export function SiteHeader() {
   }, [open]);
 
   const active = onHome ? section : "work"; // the full catalogue belongs to Work
+  const hideMobileHire = !hireVisible || open || (onHome && active === "contact");
 
   return (
-    <header ref={headerRef} className={scrolled ? "site-header scrolled" : "site-header"} data-open={open || undefined}>
+    <header
+      ref={headerRef}
+      className={scrolled ? "site-header scrolled" : "site-header"}
+      data-open={open || undefined}
+      data-hire-hidden={hideMobileHire || undefined}
+    >
       <Link className="brand" href="/" aria-label={`${site.brand}, home`}>
         {site.brand}
         <span>.</span>

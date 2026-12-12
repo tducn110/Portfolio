@@ -25,7 +25,27 @@
   }
   .brand { display: inline-flex; align-items: center; min-height: 44px; font-size: 24px; }
   .cv-link { display: none; }
-  .hire { padding-inline: var(--space-3); gap: var(--space-2); }
+  .hire {
+    position: fixed;
+    right: var(--space-4);
+    bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+    z-index: 20;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 var(--space-4);
+    gap: var(--space-2);
+    border-radius: 999px;
+    font-size: 14px;
+    box-shadow: 0 10px 24px -8px rgba(185, 14, 18, 0.55), 0 0 0 2px var(--canvas);
+    transition: opacity 0.2s, translate 0.2s, background-color 0.2s, visibility 0s;
+  }
+  .site-header[data-hire-hidden] .hire {
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 var(--space-4);
+    pointer-events: none;
+    transition: opacity 0.2s, translate 0.2s, visibility 0s linear 0.2s;
+  }
   .menu-btn { display: inline-flex; margin-left: auto; }
   .site-nav { display: none; }
   .site-header[data-open] .site-nav {
@@ -182,4 +202,8 @@
 
 @media (hover: none) {
   .card:hover { translate: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hire, .site-header[data-hire-hidden] .hire { transition: none; }
 }
