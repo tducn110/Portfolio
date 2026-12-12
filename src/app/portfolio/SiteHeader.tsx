@@ -76,15 +76,12 @@ export function SiteHeader() {
         <a className="nav-extra nav-cv" href={site.cv} target="_blank" rel="noreferrer">
           CV <Download aria-hidden size={15} />
         </a>
-        <Link className="nav-extra nav-hire" href="/#contact">
-          Hire me <ArrowUpRight aria-hidden size={15} />
-        </Link>
       </nav>
 
       <a className="btn btn-secondary cv-link" href={site.cv} target="_blank" rel="noreferrer">
         CV <Download aria-hidden size={16} />
       </a>
-      <Link className="btn btn-primary hire" href="/#contact">
+      <Link className="btn btn-primary hire" href="/#contact" onClick={() => setOpen(false)}>
         Hire me <ArrowUpRight aria-hidden size={16} />
       </Link>
     </header>
