@@ -12,6 +12,7 @@ export type Work = {
   role?: string;
   stack?: string[];
   live?: string;
+  liveLabel?: string;
   source?: string;
   private?: boolean;
   featured?: boolean;
@@ -72,6 +73,7 @@ export const works: Work[] = [
     role: "Team Lead, backend and database",
     stack: ["Next.js", "Hono", "PostgreSQL", "Drizzle"],
     live: "https://finance-for-me-local.vercel.app",
+    liveLabel: "App (sign-in required)",
     source: me("Tracker_yourMoney"),
     featured: true,
   },

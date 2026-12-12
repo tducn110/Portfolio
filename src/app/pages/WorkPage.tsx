@@ -40,8 +40,8 @@ export function WorkPage() {
                 <p className="work-period">{w.period}</p>
                 <div className="work-links">
                   {w.live && (
-                    <a href={w.live} target="_blank" rel="noreferrer" aria-label={`${w.name}, live`}>
-                      Live <ArrowUpRight aria-hidden size={14} />
+                    <a href={w.live} target="_blank" rel="noreferrer" aria-label={`${w.name}, ${w.liveLabel ?? "live"}`}>
+                      {w.liveLabel ?? "Live"} <ArrowUpRight aria-hidden size={14} />
                     </a>
                   )}
                   {w.source && (

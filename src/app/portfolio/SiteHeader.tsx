@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { ArrowUpRight, Download } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Download, Menu, X } from "lucide-react";
 import { navLinks, site } from "../content/portfolioContent";
 import { Link, usePath } from "../router";
 
@@ -10,6 +10,9 @@ export function SiteHeader() {
   const onHome = path !== "/work";
   const [section, setSection] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
 
   // Scroll spy: the last section whose top has passed the upper third of the viewport is active (none while on the hero).
   useEffect(() => {
@@ -25,21 +28,57 @@ export function SiteHeader() {
     return () => removeEventListener("scroll", spy);
   }, [onHome]);
 
+  useEffect(() => {
+    if (!open) return;
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      menuBtnRef.current?.focus();
+    };
+    const outside = (e: PointerEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    addEventListener("keydown", esc);
+    document.addEventListener("pointerdown", outside);
+    return () => {
+      removeEventListener("keydown", esc);
+      document.removeEventListener("pointerdown", outside);
+    };
+  }, [open]);
+
   const active = onHome ? section : "work"; // the full catalogue belongs to Work
 
   return (
-    <header className={scrolled ? "site-header scrolled" : "site-header"}>
+    <header ref={headerRef} className={scrolled ? "site-header scrolled" : "site-header"} data-open={open || undefined}>
       <Link className="brand" href="/" aria-label={`${site.brand}, home`}>
         {site.brand}
         <span>.</span>
       </Link>
 
-      <nav className="site-nav" aria-label="Primary">
+      <button
+        ref={menuBtnRef}
+        type="button"
+        className="menu-btn"
+        aria-expanded={open}
+        aria-controls="site-nav"
+        aria-label={open ? "Close menu" : "Open menu"}
+        onClick={() => setOpen((o) => !o)}
+      >
+        {open ? <X aria-hidden size={22} /> : <Menu aria-hidden size={22} />}
+      </button>
+
+      <nav id="site-nav" className="site-nav" aria-label="Primary" onClick={() => setOpen(false)}>
         {navLinks.map((link) => (
           <Link key={link.href} href={link.href} aria-current={link.href.endsWith(`#${active}`) ? "true" : undefined}>
             {link.label}
           </Link>
         ))}
+        <a className="nav-extra nav-cv" href={site.cv} target="_blank" rel="noreferrer">
+          CV <Download aria-hidden size={15} />
+        </a>
+        <Link className="nav-extra nav-hire" href="/#contact">
+          Hire me <ArrowUpRight aria-hidden size={15} />
+        </Link>
       </nav>
 
       <a className="btn btn-secondary cv-link" href={site.cv} target="_blank" rel="noreferrer">

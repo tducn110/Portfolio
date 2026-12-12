@@ -56,7 +56,7 @@ export function WorkSection() {
               <div className="card-links">
                 {w.live && (
                   <a href={w.live} target="_blank" rel="noreferrer">
-                    Live <ArrowUpRight aria-hidden size={14} />
+                    {w.liveLabel ?? "Live"} <ArrowUpRight aria-hidden size={14} />
                   </a>
                 )}
                 {w.source && (
