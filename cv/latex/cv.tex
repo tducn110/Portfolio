@@ -1,19 +1,21 @@
-% Build: pdflatex cv.tex
+% Build: npm run cv  (writes public/Nguyen_Tam_Duc_CV.pdf, served at /Nguyen_Tam_Duc_CV.pdf)
 \documentclass[10pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[margin=1.4cm,top=1.2cm,bottom=1.2cm]{geometry}
 \usepackage{enumitem,titlesec,xcolor}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Nguyen Tam Duc - CV},pdfauthor={Nguyen Tam Duc}}
+\hypersetup{pdftitle={Nguyen Tam Duc - CV},pdfauthor={Nguyen Tam Duc},
+  pdfsubject={Software Engineer Intern (AI / Full-stack)},
+  pdfkeywords={Software Engineer Intern, AI, Full-stack, TypeScript, React, Python, PyTorch, Rust}}
 \input{glyphtounicode}
 \pdfgentounicode=1 % keeps text selectable and readable by applicant tracking systems
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \raggedright % left-aligned text, no stretched word spacing
-\titleformat{\section}{\large\scshape}{}{0pt}{}[\vspace{-4pt}\titlerule]
-\titlespacing*{\section}{0pt}{9pt}{5pt}
+\titleformat{\section}{\large\scshape}{}{0pt}{}[\vspace{-2pt}\titlerule]
+\titlespacing*{\section}{0pt}{10pt}{7pt}
 \setlist[itemize]{leftmargin=14pt,itemsep=1.5pt,parsep=0pt,topsep=2pt}
 
 % \role{organisation or project}{date}{role or stack}{place or link}
@@ -25,8 +27,9 @@
 \begin{document}
 
 \begin{center}
-  {\LARGE\bfseries Nguyen Tam Duc}\par\vspace{4pt}
-  {\small Da Nang, Vietnam $\cdot$ (+84) 936 139 352 $\cdot$
+  {\LARGE\bfseries Nguyen Tam Duc}\par\vspace{2pt}
+  {\normalsize Software Engineer Intern (AI / Full-stack)}\par\vspace{3pt}
+  {\small Da Nang, Vietnam $\cdot$ +84 936 139 352 $\cdot$
   \href{mailto:n.tduc011006dn@gmail.com}{n.tduc011006dn@gmail.com} $\cdot$
   \link{nguyentamduc.vercel.app} $\cdot$ \link{github.com/tducn110}}
 \end{center}
@@ -52,31 +55,32 @@
 \end{itemize}
 
 \section{Projects}
-\role{Expiry: food inventory with photo-based expiry scanning}{Oct 2026 - Dec 2026}
+\role{Expiry: food inventory with photo-based expiry scanning}{Oct 2026 - Present}
      {Team Lead (3 people) $\cdot$ React, Express, MySQL, Python, FastAPI, Docker}{\link{github.com/tducn011/expiry}}
 \begin{itemize}
   \item Designed the system: a React app, an Express API that is the only writer to MySQL, and a separate Python scan service, kept in sync by an OpenAPI contract and CI checks.
-  \item Replaced manual date entry with a scan pipeline that reads expiry dates from photos and barcodes (YOLO, OCR).
+  \item Made shopping-list import atomic: bought items reach the inventory in one step or not at all. The photo scan (YOLO, OCR) only suggests an expiry date; the user confirms it before saving.
 \end{itemize}
 \vspace{2pt}
-\role{CineVerse: movie streaming platform}{Oct 2026 - Dec 2026}
+\role{CineVerse: movie streaming platform}{Oct 2026 - Present}
      {Backend Developer (team of 4) $\cdot$ Rust, Node.js, PostgreSQL, Docker}{\link{github.com/tducn110/ARCHITECT-CHECK}}
 \begin{itemize}
   \item Split a Node.js monolith into six services (gateway, identity, catalog, activity, playback, payment).
-  \item Wrote the Rust payment service with SePay webhook verification, VietQR codes and a transactional outbox; closed VIP paywall bypasses.
+  \item Wrote the Rust payment service (SePay webhook, VietQR, transactional outbox) and made it fail closed: timestamped HMAC, constant-time key check, atomic order update.
+  \item Fixed seven security issues in one pass, including an entitlement IDOR, JWT secret handling and session revocation; closed VIP paywall bypasses.
 \end{itemize}
 \vspace{2pt}
-\role{ECDR: faster sensor inference for edge AI}{Oct 2026 - Dec 2026}
+\role{ECDR: faster sensor inference for edge AI}{Oct 2026 - Present}
      {Independent Research, supervised by Tran The Vu $\cdot$ Python, PyTorch}{\link{github.com/tducn110/ecdr-sensor-inference}}
 \begin{itemize}
-  \item Tested whether a sensor activity model (1D-CNN, 89\% accuracy) can safely skip work on overlapping windows: 15 methods on 5,053 test windows.
-  \item Showed it gives no real CPU speedup (exact reuse ran 5.6$\times$ slower) and wrote up the negative result in a 59-page report and a blog series.
+  \item Evaluated 15 methods on 5,053 test windows to find out whether a sensor activity model (1D-CNN, 89\% accuracy) can safely skip work on overlapping windows.
+  \item Exact feature reuse cut total MACs by 32\% yet ran 5.6$\times$ slower on CPU (0.34 to 1.93\,ms per query); documented the negative result in a 59-page report and a blog series.
 \end{itemize}
 \vspace{2pt}
 \role{Caro AI: Gomoku engine with search and reinforcement learning}{Aug 2026 - Nov 2026}
      {Solo $\cdot$ Rust, WebAssembly, TypeScript, PyTorch}{\link{carogame-five.vercel.app}}
 \begin{itemize}
-  \item Wrote an Alpha-Beta search engine in Rust that runs in the browser through WebAssembly; 16.9$\times$ faster than the same search in TypeScript.
+  \item Wrote an Alpha-Beta search engine in Rust, with a WebAssembly build for the browser. Same algorithm and 496,790 nodes at depth 4: 280\,ms in Rust vs 4,729\,ms in TypeScript (16.9$\times$).
   \item Trained a PyTorch policy/value network on 2.9M positions to 82\% top-3 accuracy, then added MCTS self-play.
 \end{itemize}
 \vspace{2pt}
@@ -88,8 +92,8 @@
 
 \section{Skills}
 \textbf{Languages:} TypeScript, JavaScript, Python, Rust, SQL\par
-\textbf{Web:} React, Next.js, Node.js, Express, Hono, FastAPI, Tailwind CSS, PixiJS, Three.js\par
-\textbf{AI and data:} PyTorch, Gemini API, PostgreSQL, MySQL, Supabase\par
+\textbf{Frameworks:} React, Next.js, Node.js, Express, Hono, FastAPI, PixiJS\par
+\textbf{Data and AI:} PostgreSQL, MySQL, Supabase, PyTorch, Gemini API\par
 \textbf{Tools:} Docker, Git/GitHub, Vercel
 
 \end{document}

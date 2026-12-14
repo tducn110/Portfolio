@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
+    "cv": "bash scripts/build-cv.sh",
     "dev": "vite",
     "typecheck": "tsc --noEmit"
   },

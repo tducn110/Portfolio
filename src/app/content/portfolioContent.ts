@@ -7,10 +7,10 @@ export const site = {
   brand: "tducn",
   name: "Nguyen Tam Duc",
   email: "n.tduc011006dn@gmail.com",
-  cv: "/Nguyen_Tam_Duc_CV.pdf",
   github: "https://github.com/tducn110",
   blog: "https://tducn.vercel.app",
   location: "Da Nang, Vietnam",
+  cv: "/Nguyen_Tam_Duc_CV.pdf", // built from cv/latex/cv.tex by `npm run cv`
 } as const;
 
 export const navLinks: NavLink[] = [
@@ -120,7 +120,7 @@ export const about = {
   ],
   skills: [
     { label: "Languages", items: ["TypeScript", "JavaScript", "Python", "Rust", "SQL"] },
-    { label: "Frameworks", items: ["React", "Next.js", "Node.js", "Express", "Hono", "FastAPI", "Tailwind CSS", "PixiJS", "Three.js"] },
+    { label: "Frameworks", items: ["React", "Next.js", "Node.js", "Express", "Hono", "FastAPI", "PixiJS"] },
     { label: "Data, AI and tools", items: ["PostgreSQL", "MySQL", "Supabase", "PyTorch", "Gemini API", "Docker", "Git/GitHub", "Vercel"] },
   ],
 } as const;

@@ -230,6 +230,10 @@ User directed this with `/goal` (counts as plan approval): research award-winnin
 
 ## Change log
 
+- 2026-12-14: Prepared the portfolio release by merging remote `main`, retaining its CV source, build script and CI workflow alongside the tested React integration. Production deployment verification is pending.
+- 2026-12-11: CV dates for Expiry, CineVerse and ECDR read "Oct 2026 - Present"; Skills shortened (Tailwind and Three.js dropped); Finance Tracker and Unsaid Words checked against repo and live site.
+- 2026-12-09: Google Docs copy of the CV (one A4 page, same words as the PDF): https://docs.google.com/document/d/1U9fo1P6p3P7JhTswc9iQixdMVqISoVioiOD4Szfv6Hw/edit
+- 2026-12-09: CV is one source and one served PDF, with build script, CI check and site links.
 - 2026-12-14: Separated Hire me from Contact. The hiring card works from the header, phone menu and floating shortcut, including on a filtered catalogue.
 - 2026-12-14: Fixed the React integration's mobile CTA, tap targets, menu, animations, artwork loading, catalogue, CV downloads and copy feedback. Verified the local production build in Chrome and checked Home in WebKitGTK. No deployment.
 - 2026-12-12: restored mobile `Hire me` as a scroll-triggered floating pop-up pill (`scrollY > 120`, hidden with `visibility: hidden` at top, menu open, Contact, and footer), released to `origin/main` (`c7b48f5`, Vercel deployment `8490637063`) and synced locally (`SiteHeader.tsx`, `mobile.css`).

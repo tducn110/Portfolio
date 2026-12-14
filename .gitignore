@@ -10,3 +10,7 @@ dist-ssr
 repomix-output.xml
 *.log
 .tmb/
+# LaTeX build files
+*.aux
+*.out
+*.synctex.gz
