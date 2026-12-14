@@ -7,12 +7,14 @@ export const site = {
   brand: "tducn",
   name: "Nguyen Tam Duc",
   email: "n.tduc011006dn@gmail.com",
+  cv: "/Nguyen_Tam_Duc_CV.pdf",
   github: "https://github.com/tducn110",
   blog: "https://tducn.vercel.app",
   location: "Da Nang, Vietnam",
 } as const;
 
 export const navLinks: NavLink[] = [
+  { label: "Home", href: "/" },
   { label: "Work", href: "/#work" },
   { label: "Process", href: "/#process" },
   { label: "About", href: "/#about" },
@@ -20,18 +22,36 @@ export const navLinks: NavLink[] = [
 ];
 
 export const hero = {
-  badge: "Software Engineer Intern · AI / Full-stack",
-  title: ["Make things", "work"],
-  body: "Third-year CSE student in Da Nang, seeking an AI or Software Engineering internship.",
-  primary: { label: "View selected work", href: "#work" },
-  secondary: { label: "See all works", href: "/work" },
+  badgeRoles: ["AI", "Full-stack", "Software Engineer", "tducn"] as const,
+  title: ["Nguyen", "Tam Duc"],
+  role: "Software Engineer",
+  focus: "Full-stack & AI",
+  pitch: "I turn rough ideas into products people can use.",
+  body: "Full-stack · Claude · Codex · Antigravity",
+  primary: { label: "Selected work", href: "#work" },
+  secondary: { label: "All projects", href: "/work" },
 } as const;
 
-// Proof points taken from the CV (cv/latex/cv.tex), each tied to one project. Owner must confirm before publishing.
+// Project first, number as a footnote. Not a KPI strip.
 export const stats = [
-  { icon: "teams", value: "2", label: "full-stack teams I led to deployed products" },
-  { icon: "services", value: "6", label: "services split from the CineVerse monolith" },
-  { icon: "speed", value: "17×", label: "faster Rust than TypeScript on the same Caro AI search" },
+  {
+    work: "Expiry",
+    href: "#expiry",
+    note: "A shopper confirms the date before it is saved.",
+    extra: "I led the three-person team and built the web app.",
+  },
+  {
+    work: "CineVerse",
+    href: "#cineverse",
+    note: "A Node monolith became six services.",
+    extra: "I built the Rust payment service and worked on deployment routing.",
+  },
+  {
+    work: "Caro AI",
+    href: "#caro",
+    note: "Same alpha-beta search, 496,790 nodes each.",
+    extra: "16.9× in native Rust vs TypeScript, one midgame position.",
+  },
 ] as const;
 
 export const pages = {
@@ -72,6 +92,7 @@ export const processSteps: ProcessStep[] = [
 ];
 
 export const about = {
+  bio: "I study computer science at VNUK in Da Nang. A tournament page, a letter wall and a game prototype got me started. Now I build full-stack apps and measure how AI systems perform in practice.",
   education: {
     school: "VNUK Institute for Research and Executive Education, University of Danang",
     degree: "BSc Computer Science & Engineering",
@@ -104,8 +125,15 @@ export const about = {
   ],
 } as const;
 
+export const writing = [
+  { title: "Auditing a machine learning pipeline", lang: "VI", href: "https://tducn.vercel.app/posts/phan-tich-toan-dien-dry-bean-classification-ml-audit" },
+  { title: "When sensor inference reuse costs more", lang: "VI", href: "https://tducn.vercel.app/posts/nghich-ly-thuc-nghiem-ecdr-pha-vo-buoc-truot" },
+  { title: "Writing for myself first", lang: "VI", href: "https://tducn.vercel.app/posts/writing-for-oneself" },
+] as const;
+
 export const contactLinks = [
   { label: "Email", value: site.email, href: `mailto:${site.email}` },
+  { label: "CV", value: "Download CV (PDF)", href: site.cv },
   { label: "GitHub", value: "github.com/tducn110", href: site.github },
   { label: "Blog", value: "tducn.vercel.app", href: site.blog },
   { label: "Location", value: site.location },

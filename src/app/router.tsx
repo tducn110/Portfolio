@@ -14,11 +14,17 @@ export const usePath = () =>
   useSyncExternalStore(subscribe, () => location.pathname.replace(/\/+$/, "") || "/");
 
 export function navigate(to: string) {
+  const prevPath = location.pathname.replace(/\/+$/, "") || "/";
   history.pushState(null, "", to);
   notify();
   const id = to.split("#")[1];
+  const nextPath = location.pathname.replace(/\/+$/, "") || "/";
   // wait one tick so the target page has rendered before scrolling to its section
-  setTimeout(() => (id ? document.getElementById(id)?.scrollIntoView() : scrollTo({ top: 0, behavior: "instant" })));
+  setTimeout(() =>
+    id
+      ? document.getElementById(id)?.scrollIntoView()
+      : scrollTo({ top: 0, behavior: prevPath === nextPath ? "auto" : "instant" }),
+  );
 }
 
 export function Link({ href, onClick, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {

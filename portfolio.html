@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#faf6f5">
+  <title>Nguyen Tam Duc &mdash; Software Engineering, Full-stack &amp; AI</title>
+  <link rel="icon" href="./public/favicon.svg">
+  <link rel="preload" as="image" href="./public/hero-art.webp" media="(min-width: 1100px)" fetchpriority="high">
+  <link rel="stylesheet" href="./prototype/portfolio.css">
+  <link rel="stylesheet" href="./prototype/mobile.css" media="(max-width: 1099px)">
+  <script defer src="./prototype/content.js"></script>
+  <script defer src="./prototype/portfolio.js"></script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to work</a>
+  <header class="masthead">
+    <div class="wrap mast-row">
+      <a class="wordmark" href="#home" aria-label="tducn, home">tducn<span>.</span></a>
+      <button class="square menu" aria-controls="nav" aria-expanded="false" aria-label="Open menu" data-icon="Menu"></button>
+      <nav id="nav" aria-label="Main navigation">
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#work">Work</a>
+        <a href="#process">Process</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a class="mobile-cv" data-cv download>Download CV <span data-icon="Download"></span></a>
+      </nav>
+      <div class="actions">
+        <button class="square motion" aria-label="Animations" aria-pressed="true" title="Turn off animations" data-icon="Pause"></button>
+        <a class="cv" data-cv download>CV <span data-icon="Download"></span></a>
+        <a class="btn hire" href="#contact">Hire me <span data-icon="ArrowUpRight"></span></a>
+      </div>
+      <span class="progress" aria-hidden="true"></span>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" aria-label="Introduction">
+      <div class="hero">
+        <div class="wrap hero-layout">
+          <div class="intro">
+            <p class="availability mono"><span class="pulse"></span>Open to internships</p>
+            <h1 aria-label="Nguyen Tam Duc">
+              <span class="line"><span>Nguyen</span></span>
+              <span class="line"><span>Tam Duc<b>.</b></span></span>
+            </h1>
+            <p class="role">Software Engineer <i></i> <span>Full-stack &amp; AI</span></p>
+            <p class="pitch">I turn rough ideas into products people can use.</p>
+            <div class="hero-actions">
+              <a class="btn primary" href="#work">Selected work <span data-icon="ArrowDown"></span></a>
+              <button class="text-link" data-archive>All projects <sup data-total></sup></button>
+            </div>
+          </div>
+          <button class="code-card" data-case="caro" aria-label="Read the Caro AI benchmark">
+            <span class="mono">Caro AI / Benchmark <span data-icon="ArrowUpRight"></span></span>
+            <code>search(<b>depth: 4</b>)</code>
+            <code>496,790 nodes <em>// Rust &amp; TS</em></code>
+          </button>
+          <p class="local mono">
+            <span data-icon="Globe"></span> Da Nang, Vietnam <i></i> <time></time> ICT
+          </p>
+        </div>
+        <img class="hero-art" src="./public/hero-art.webp" alt="" width="1914" height="1156" loading="lazy">
+      </div>
+      <div class="proof">
+        <dl class="wrap facts">
+          <div>
+            <dt>Full-stack teams led</dt>
+            <dd class="number">2</dd>
+            <dd><button data-case="expiry">Expiry</button> &amp; <button data-case="finance">Finance Tracker</button></dd>
+          </div>
+          <div>
+            <dt>Backend services</dt>
+            <dd class="number">6</dd>
+            <dd><button data-case="cineverse">CineVerse <span data-icon="ArrowUpRight"></span></button></dd>
+          </div>
+          <div>
+            <dt>Native Rust vs. TypeScript</dt>
+            <dd class="number">16.9<span>&times;</span></dd>
+            <dd><button data-case="caro">Caro AI &middot; One position <span data-icon="ArrowUpRight"></span></button></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="wrap chapter" id="work" aria-labelledby="work-title">
+      <div class="section-head" data-enter>
+        <h2 id="work-title">Selected work<span>.</span></h2>
+        <button class="index-link" data-archive><span data-icon="LayoutGrid"></span> All projects <sup data-total></sup></button>
+      </div>
+      <div class="gallery">
+        <article class="project" id="expiry" data-enter>
+          <div class="poster scan" aria-hidden="true">
+            <div class="sticker">
+              <b>expiry.</b>
+              <div class="barcode"></div>
+              <span>Best before <i>DD / MM / YY</i></span>
+            </div>
+            <div class="beam"></div>
+          </div>
+          <h3><button data-case="expiry">Expiry <span data-icon="ArrowUpRight"></span></button></h3>
+          <p>Team lead &middot; Photo-based expiry tracking</p>
+          <template>
+            <p>What if the scanner reads the wrong date?</p>
+            <dl>
+              <dt>My part</dt><dd>I led a team of three. I used an OpenAPI contract and automated checks to keep the web app, API and scanner in sync.</dd>
+              <dt>Decision</dt><dd>The Python service reads the package. Only the Express API writes to inventory. Items on a shopping list move together or not at all.</dd>
+              <dt>Result</dt><dd>A shopper can scan a photo or a barcode instead of entering the date by hand.</dd>
+              <dt>Limit</dt><dd>The scan suggests a date. The shopper confirms it before saving.</dd>
+            </dl>
+          </template>
+        </article>
+
+        <article class="project" id="caro" data-enter>
+          <div class="poster board" aria-hidden="true">
+            <div class="stones">
+              <i style="--x:0; --y:0"></i><i style="--x:0; --y:-1"></i>
+              <i style="--x:1; --y:0"></i><i style="--x:1; --y:-1"></i>
+              <i style="--x:0; --y:1"></i><i style="--x:1; --y:1"></i>
+              <i style="--x:2; --y:-1"></i><i style="--x:0; --y:2"></i>
+            </div>
+          </div>
+          <h3><button data-case="caro">Caro AI <span data-icon="ArrowUpRight"></span></button></h3>
+          <p>Solo &middot; One position, 496,790 nodes per engine</p>
+          <template>
+            <p>How much faster is the same search in Rust?</p>
+            <dl>
+              <dt>My part</dt><dd>I built the rules, search engine and benchmark, then added a PyTorch model and a self-play pipeline.</dd>
+              <dt>Decision</dt><dd>Run the same alpha-beta search in native Rust and TypeScript on Node.js. Check that both visit the same nodes.</dd>
+              <dt>Result</dt><dd>At depth 4, both visited 496,790 nodes. The report records 280 ms vs. 4,729 ms, a 16.9&times; difference.</dd>
+              <dt>Limit</dt><dd>One midgame position. This measures native code, not the WebAssembly build in the browser. The raw data file currently lists different timings.</dd>
+            </dl>
+            <a href="https://github.com/tducn110/basicproject/blob/main/BENCHMARK_RUST_VS_TYPESCRIPT.md">Report</a>
+            <a href="https://github.com/tducn110/basicproject/blob/main/benchmark/results/benchmark_data.json">Raw data</a>
+          </template>
+        </article>
+
+        <article class="project" id="ecdr" data-enter>
+          <div class="poster signal" aria-hidden="true">
+            <div class="wave"></div>
+            <div class="scope"><b>ECDR</b> <span>Edge AI<br>Sensor inference</span></div>
+          </div>
+          <h3><button data-case="ecdr">ECDR <span data-icon="ArrowUpRight"></span></button></h3>
+          <p>Research &middot; 32% fewer MACs, 5.6&times; slower on CPU</p>
+          <template>
+            <p>Can doing less work make a model slower?</p>
+            <dl>
+              <dt>My part</dt><dd>I designed and ran a study of sensor inference on 5,053 test windows. Of 17 registered methods, 15 were executable.</dd>
+              <dt>Decision</dt><dd>Only reuse a decision if the prediction stays the same. Measure end-to-end CPU time, not just the number of operations.</dd>
+              <dt>Result</dt><dd>Exact feature reuse cut multiply-accumulate operations (MACs) by 32.15%. Yet CPU time went from 0.34 to 1.93 ms per query.</dd>
+              <dt>Limit</dt><dd>In this setup, slicing tensors and recomputing the final layers cost more than reuse saved. The study did not establish a streaming speedup.</dd>
+            </dl>
+            <a href="https://github.com/tducn110/ecdr-sensor-inference/blob/main/FINAL.pdf">Research PDF</a>
+            <a href="https://tducn.vercel.app/posts/nghich-ly-thuc-nghiem-ecdr-pha-vo-buoc-truot">Blog (VI)</a>
+          </template>
+        </article>
+
+        <article class="project" id="cineverse" data-enter>
+          <div class="poster cinema" aria-hidden="true">
+            <div class="ticket">
+              <div><span>Motion pictures</span><b>CineVerse</b><span>Admit one</span></div>
+              <div class="stub"><i class="barcode"></i></div>
+            </div>
+          </div>
+          <h3><button data-case="cineverse">CineVerse <span data-icon="ArrowUpRight"></span></button></h3>
+          <p>Backend &middot; A streaming platform in six services</p>
+          <template>
+            <p>What has to happen before a viewer gets access?</p>
+            <dl>
+              <dt>My part</dt><dd>In a team of four, I wrote the Rust payment service and worked on backend integration, deployment routing and code reviews.</dd>
+              <dt>Decision</dt><dd>Keep payment processing separate. A verified payment updates the order in a single transaction.</dd>
+              <dt>Result</dt><dd>The platform separates the gateway, identity, catalog, activity, playback and payment services.</dd>
+              <dt>Team scope</dt><dd>My teammates built onboarding, VIP pricing and the first payment flow.</dd>
+            </dl>
+            <a href="https://github.com/tducn110/ARCHITECT-CHECK/tree/v2-microservices-arch/services">Service tree</a>
+          </template>
+        </article>
+
+        <article class="project" id="finance" data-enter>
+          <div class="poster receipt" aria-hidden="true">
+            <div class="bank-card"><i></i><b>V3</b></div>
+            <div class="slip"><b>Finance Tracker</b><span>Breakfast</span><strong>35,000</strong><span>VND</span><i class="barcode"></i></div>
+          </div>
+          <h3><button data-case="finance">Finance Tracker V3 <span data-icon="ArrowUpRight"></span></button></h3>
+          <p>Team lead &middot; From &ldquo;Breakfast 35k&rdquo; to a budget entry</p>
+          <template>
+            <p>How little should it take to log an expense?</p>
+            <dl>
+              <dt>My part</dt><dd>I led a team of three and designed the monorepo, backend and 14-table PostgreSQL schema.</dd>
+              <dt>Decision</dt><dd>Start with the budget. Connect each transaction to its wallet and category, rather than building a standalone spending log.</dd>
+              <dt>Result</dt><dd>Quick entry uses Gemini to turn a phrase like &ldquo;Breakfast 35k&rdquo; into a categorized expense.</dd>
+              <dt>Access</dt><dd>The deployed app requires sign-in. The project report is public in the source repository.</dd>
+            </dl>
+          </template>
+        </article>
+
+        <article class="project" id="unsaid" data-enter>
+          <div class="poster mail" aria-hidden="true">
+            <div class="envelope"><div class="letter">Unsaid Words,<br> Shared Hearts</div><i>t.</i></div>
+          </div>
+          <h3><button data-case="unsaid">Unsaid Words, Shared Hearts <span data-icon="ArrowUpRight"></span></button></h3>
+          <p>Freelance &middot; An anonymous letter wall</p>
+          <template>
+            <p>How do you make an anonymous wall feel safe?</p>
+            <dl>
+              <dt>My part</dt><dd>I built the writing flow, public wall, Supabase data layer and moderation dashboard for a university event.</dd>
+              <dt>Decision</dt><dd>Separate submission from publication. A moderator reviews letters and replies before they appear on the wall.</dd>
+              <dt>Result</dt><dd>Visitors can write anonymously, read approved letters and offer a reply.</dd>
+              <dt>Access</dt><dd>The public wall is live. The repository is private.</dd>
+            </dl>
+          </template>
+        </article>
+      </div>
+      <button class="all-row" data-archive>Explore all <span data-total></span> projects <span data-icon="ArrowRight"></span></button>
+    </section>
+
+    <section id="process" class="process" aria-labelledby="process-title">
+      <div class="wrap chapter split">
+        <div data-enter>
+          <h2 id="process-title" class="mono">Process</h2>
+          <p class="slogan">Make things<br><span>work.</span></p>
+          <p class="workflow">I use AI to compare designs, review code and plan refactors.</p>
+          <p class="tools"></p>
+        </div>
+        <div class="steps"></div>
+      </div>
+    </section>
+
+    <section id="about" class="wrap chapter" aria-labelledby="about-title">
+      <div class="split">
+        <div class="bio" data-enter>
+          <h2 id="about-title">About me<span>.</span></h2>
+          <p>I study computer science at VNUK in Da Nang. A tournament page, a letter wall and a game prototype got me started. Now I build full-stack apps and measure how AI systems perform in practice.</p>
+          <a class="text-link" data-cv download>Download CV <span data-icon="Download"></span></a>
+        </div>
+        <div class="profile">
+          <section class="jobs" data-enter><h3 class="mono">Experience</h3></section>
+          <section class="education" data-enter><h3 class="mono">Education</h3></section>
+          <section id="skills" data-enter><h3 class="mono">Skills</h3></section>
+        </div>
+      </div>
+      <div class="writing split" data-enter>
+        <h3>Writing<span>.</span></h3>
+        <div>
+          <a href="https://tducn.vercel.app/posts/phan-tich-toan-dien-dry-bean-classification-ml-audit" hreflang="vi" target="_blank" rel="noreferrer">
+            <span>Auditing a machine learning pipeline <small>VI</small></span><span data-icon="ArrowUpRight"></span>
+          </a>
+          <a href="https://tducn.vercel.app/posts/nghich-ly-thuc-nghiem-ecdr-pha-vo-buoc-truot" hreflang="vi" target="_blank" rel="noreferrer">
+            <span>When sensor inference reuse costs more <small>VI</small></span><span data-icon="ArrowUpRight"></span>
+          </a>
+          <a href="https://tducn.vercel.app/posts/writing-for-oneself" hreflang="vi" target="_blank" rel="noreferrer">
+            <span>Writing for myself first <small>VI</small></span><span data-icon="ArrowUpRight"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap chapter" data-enter>
+        <p class="mono">Hiring an intern or planning your own portfolio?</p>
+        <h2 id="contact-title">Let&rsquo;s talk<span>.</span></h2>
+        <div class="contact-links">
+          <div class="email">
+            <a href="mailto:n.tduc011006dn@gmail.com">n.tduc011006dn@gmail.com</a>
+            <button class="square copy" aria-label="Copy email" title="Copy email" data-icon="Copy"></button>
+            <span role="status"></span>
+          </div>
+          <div class="socials">
+            <a data-cv download>CV <span data-icon="Download"></span></a>
+            <a href="https://github.com/tducn110" target="_blank" rel="noreferrer">GitHub <span data-icon="ArrowUpRight"></span></a>
+            <a href="https://tducn.vercel.app" target="_blank" rel="noreferrer">Blog <span data-icon="ArrowUpRight"></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p>&copy; 2026 Nguyen Tam Duc</p>
+    <a href="#home">Back to top <span data-icon="ArrowUp"></span></a>
+  </footer>
+
+  <dialog id="archive" aria-labelledby="archive-title">
+    <div class="dialog-head">
+      <h2 id="archive-title">All projects<sup data-total></sup></h2>
+      <button class="square close" aria-label="Close project index" data-icon="X"></button>
+    </div>
+    <div class="archive-controls">
+      <label><span data-icon="Search"></span><input type="search" aria-label="Find a project" placeholder="Search projects or technologies" autocomplete="off"></label>
+      <div class="filters" role="group" aria-label="Filter by category"></div>
+    </div>
+    <div class="results" tabindex="0" role="region" aria-label="Projects">
+      <p class="sr-only" role="status"></p>
+      <ol></ol>
+      <div class="empty" hidden>No projects match. <button class="text-link">Clear filters</button></div>
+    </div>
+  </dialog>
+  <dialog id="story" aria-labelledby="story-title">
+    <div class="dialog-head">
+      <span class="mono"></span>
+      <button class="square close" aria-label="Close project notes" data-icon="X" autofocus></button>
+    </div>
+    <div class="story-scroll" tabindex="0" role="region" aria-label="Project details">
+      <div class="story-body">
+        <div class="identity">
+          <div class="illustration"></div>
+          <h2 id="story-title"></h2>
+          <p class="byline"></p>
+          <p class="stack"></p>
+        </div>
+        <div class="notes"></div>
+      </div>
+      <div class="story-foot">
+        <div class="resources"></div>
+        <button class="next">Next project <span data-icon="ArrowRight"></span></button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,23 +1,18 @@
-import { Users, Gauge, Boxes } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { stats } from "../content/portfolioContent";
-
-const icons = { teams: Users, services: Boxes, speed: Gauge };
 
 export function StatsBand() {
   return (
-    <section className="stats" aria-label="At a glance">
-      {stats.map(({ icon, value, label }) => {
-        const Icon = icons[icon];
-        return (
-          <div key={label} className="stat">
-            <Icon aria-hidden size={40} strokeWidth={1.4} />
-            <div>
-              <strong>{value}</strong>
-              <span>{label}</span>
-            </div>
-          </div>
-        );
-      })}
-    </section>
+    <nav className="stats" aria-label="Evidence from selected work">
+      {stats.map((s) => (
+        <a key={s.work} className="stat" href={s.href}>
+          <strong>
+            {s.work} <ArrowUpRight aria-hidden size={14} strokeWidth={1.8} />
+          </strong>
+          <span>{s.note}</span>
+          <small>{s.extra}</small>
+        </a>
+      ))}
+    </nav>
   );
 }

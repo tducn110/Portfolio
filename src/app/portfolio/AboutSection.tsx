@@ -1,11 +1,18 @@
+import { ArrowUpRight, Download } from "lucide-react";
 import { PageHeader } from "./PageHeader";
-import { about, pages } from "../content/portfolioContent";
+import { about, pages, site, writing } from "../content/portfolioContent";
 
 export function AboutSection() {
   const { education, experience, skills } = about;
   return (
     <section id="about" className="page page-section" aria-label={pages.about.eyebrow}>
-      <PageHeader {...pages.about} />
+      <div className="about-intro">
+        <PageHeader {...pages.about} />
+        <p className="page-sub about-bio">{about.bio}</p>
+        <a className="index-link" href={site.cv} download>
+          Download CV <Download aria-hidden size={16} />
+        </a>
+      </div>
 
       <section className="about-block" aria-labelledby="edu">
         <h3 id="edu">Education</h3>
@@ -53,6 +60,22 @@ export function AboutSection() {
                 ))}
               </p>
             </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="writing" aria-labelledby="writing-title">
+        <h3 id="writing-title">
+          Writing<span>.</span>
+        </h3>
+        <div>
+          {writing.map((w) => (
+            <a key={w.href} href={w.href} hrefLang="vi" target="_blank" rel="noreferrer">
+              <span>
+                {w.title} <small>{w.lang}</small>
+              </span>
+              <ArrowUpRight aria-hidden size={18} />
+            </a>
           ))}
         </div>
       </section>

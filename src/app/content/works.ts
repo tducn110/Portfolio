@@ -12,6 +12,7 @@ export type Work = {
   role?: string;
   stack?: string[];
   live?: string;
+  liveLabel?: string;
   source?: string;
   private?: boolean;
   featured?: boolean;
@@ -35,7 +36,7 @@ export const works: Work[] = [
     name: "Expiry",
     type: "Food inventory and expiry tracking",
     category: "fullstack",
-    period: "Oct – Dec 2026",
+    period: "Started Oct 2026",
     role: "Team Leader",
     stack: ["React", "Node.js", "MySQL", "FastAPI", "Docker"],
     live: "https://expiryapp.vercel.app",
@@ -52,7 +53,7 @@ export const works: Work[] = [
     name: "CineVerse",
     type: "Movie streaming platform",
     category: "fullstack",
-    period: "Oct – Dec 2026",
+    period: "Started Oct 2026",
     role: "Backend Developer, team of 4",
     stack: ["Rust", "Node.js", "PostgreSQL", "Docker"],
     source: me("ARCHITECT-CHECK"),
@@ -72,6 +73,7 @@ export const works: Work[] = [
     role: "Team Lead, backend and database",
     stack: ["Next.js", "Hono", "PostgreSQL", "Drizzle"],
     live: "https://finance-for-me-local.vercel.app",
+    liveLabel: "App (sign-in required)",
     source: me("Tracker_yourMoney"),
     featured: true,
   },
@@ -117,14 +119,14 @@ export const works: Work[] = [
     name: "ECDR",
     type: "Certified decision reuse for Edge AI",
     category: "ai",
-    period: "Oct – Dec 2026",
+    period: "Started Oct 2026",
     role: "Independent research",
     stack: ["Python", "PyTorch", "LaTeX"],
     source: me("ecdr-sensor-inference"),
     case: {
-      owned: "Sole author of the study: protocol, 17-method replay, 59-page report, 376 tests",
+      owned: "I registered 17 methods and evaluated the 15 executable ones on 5,053 test windows. I wrote the 59-page report and 376 tests.",
       decision: "Fail closed: skip inference only when the decision is certified unchanged",
-      result: "0 of 17 methods pass. Exact feature reuse cut MACs 32% yet ran 5.6x slower on CPU (0.34 to 1.93 ms)",
+      result: "Exact feature reuse cut MACs by 32% yet ran 5.6x slower on CPU (0.34 to 1.93 ms per query)",
       limit: "Negative result; a real streaming speedup is not established",
     },
     featured: true,
@@ -222,4 +224,14 @@ export const works: Work[] = [
   },
 ];
 
-export const featured = works.filter((w) => w.featured);
+const featuredNames = ["Expiry", "Caro AI", "ECDR", "CineVerse", "Finance Tracker V3", "Unsaid Words, Shared Hearts"] as const;
+export const featured = featuredNames.map((name) => works.find((w) => w.name === name)!);
+
+export const posters = {
+  Expiry: "scan",
+  "Caro AI": "board",
+  ECDR: "signal",
+  CineVerse: "cinema",
+  "Finance Tracker V3": "receipt",
+  "Unsaid Words, Shared Hearts": "mail",
+} as const;
