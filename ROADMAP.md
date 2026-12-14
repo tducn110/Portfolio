@@ -11,7 +11,7 @@ Legend: `[x]` done (with evidence), `[~]` written but not verified, `[ ]` open.
 Last updated: 2026-12-14.
 
 <!-- state:start -->
-Current phase: React integration and follow-up fixes verified locally on `/` and `/work`. Home uses project evidence instead of a KPI strip. Hire me opens a contact card in place; Contact still navigates to the full section. The previous phone layout was accepted on 2026-12-11; the new integration is uncommitted, not deployed and awaiting review. Real iPhone/Safari, system clipboard and mail app checks are still open.
+Current phase: React integration pushed to `origin/main` and deployed to Vercel production at https://nguyentamduc.vercel.app (application commit `f4b9553`, deployment `8529796884`, success). Production Chrome checks passed on Home and `/work` at 390/768/1440px: current bundle, no horizontal overflow or console errors, Hire me opens in place, catalogue search preserves state and CV returns the expected PDF. Home uses project evidence instead of a KPI strip. Real iPhone/Safari, system clipboard and mail app checks are still open.
 Read this block first after a break or context compaction; details live below. Update it on every tick.
 <!-- state:end -->
 
@@ -230,7 +230,7 @@ User directed this with `/goal` (counts as plan approval): research award-winnin
 
 ## Change log
 
-- 2026-12-14: Prepared the portfolio release by merging remote `main`, retaining its CV source, build script and CI workflow alongside the tested React integration. Production deployment verification is pending.
+- 2026-12-14: Released application commit `f4b9553` to GitHub `main` and Vercel production (`8529796884`, success). Merged remote history, retaining its CV source, build script and CI workflow. Live checks on https://nguyentamduc.vercel.app at 390/768/1440px passed for Home, `/work`, search, Hire me, preserved page state, no overflow/console errors and the CV PDF hash; local typecheck and build passed.
 - 2026-12-11: CV dates for Expiry, CineVerse and ECDR read "Oct 2026 - Present"; Skills shortened (Tailwind and Three.js dropped); Finance Tracker and Unsaid Words checked against repo and live site.
 - 2026-12-09: Google Docs copy of the CV (one A4 page, same words as the PDF): https://docs.google.com/document/d/1U9fo1P6p3P7JhTswc9iQixdMVqISoVioiOD4Szfv6Hw/edit
 - 2026-12-09: CV is one source and one served PDF, with build script, CI check and site links.
