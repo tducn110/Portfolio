@@ -151,10 +151,6 @@
   .work-head .index-link { display: none; }
   .cards { grid-template-columns: 1fr; }
 
-  /* Skills marquee scaled for mobile */
-  .marquee li { padding: var(--space-4) var(--space-5) var(--space-4) 0; font-size: 20px; }
-  .marquee li::after { margin-left: var(--space-5); }
-
   .work { min-height: 0; display: block; scroll-margin-top: calc(var(--space-8) + env(safe-area-inset-top)); padding: var(--space-9) var(--inset) var(--space-8); }
   .work-head { flex-direction: column; align-items: flex-start; margin-bottom: var(--space-6); }
 
@@ -188,7 +184,17 @@
   .writing a { min-height: 52px; padding-block: var(--space-3); font-size: 16px; }
   .writing svg { flex: none; }
 
-  /* Contact and footer */
+  /* Project notes & Contact dialogs */
+  .story-dialog {
+    --story-pad: var(--space-4);
+    width: calc(100% - var(--space-4));
+    max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - var(--space-5));
+    margin-bottom: calc(var(--space-3) + env(safe-area-inset-bottom));
+  }
+  .story-body { grid-template-columns: 1fr; gap: var(--space-5); }
+  .story-identity h2 { margin-top: var(--space-4); font-size: 24px; }
+  .story-question { margin-bottom: var(--space-4); font-size: 20px; }
+  .story-links { gap: var(--space-1) var(--space-4); }
   .hire-dialog {
     --hire-pad: var(--space-4);
     max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - var(--space-5));
@@ -245,6 +251,7 @@
 @media (min-width: 700px) and (max-width: 1099px) {
   .hero-actions { flex-direction: row; }
   .hire-dialog { --hire-pad: var(--space-6); margin-bottom: auto; }
+  .story-dialog { --story-pad: var(--space-6); margin-bottom: auto; }
   .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: var(--space-5) var(--inset); }
   .stat, .stat:first-child, .stat:last-child { padding: 0 var(--space-4); }
   .stat:first-child { padding-left: 0; }

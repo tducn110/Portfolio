@@ -327,10 +327,16 @@ body {
   display: grid;
   align-content: start;
   gap: var(--space-1);
+  width: 100%;
   min-height: 44px;
   padding: 0 var(--space-6);
+  border: 0;
+  background: transparent;
   color: inherit;
+  font: inherit;
+  text-align: left;
   text-decoration: none;
+  cursor: pointer;
 }
 .stat:first-child { padding-left: 0; }
 .stat:last-child { padding-right: 0; }
@@ -344,30 +350,6 @@ body {
 @media (min-width: 1100px) and (max-height: 800px) {
   .hero { padding-bottom: var(--space-7); }
   .stats { padding-block: var(--space-4); }
-}
-
-/* Skills marquee: every skill on the first scroll. Time-based, not scroll-linked, so it is not parallax. */
-.marquee {
-  overflow-x: auto;
-  border-bottom: 1px solid var(--border);
-  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-}
-.marquee-track { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; }
-.marquee li {
-  display: flex;
-  align-items: center;
-  padding: var(--space-6) var(--space-6) var(--space-6) 0; /* padding, not gap: both halves stay equal for the seamless loop */
-  white-space: nowrap;
-  text-transform: uppercase;
-  font: 800 clamp(24px, 2.6vw, 36px) / 1 var(--font-heading);
-  letter-spacing: -0.03em;
-}
-.marquee li::after { content: ""; width: 4px; height: 0.9em; margin-left: var(--space-6); background: var(--red-bright); transform: skewX(-24deg); }
-@media (prefers-reduced-motion: no-preference) {
-  html:not(.still) .marquee { overflow: hidden; }
-  .marquee-track { animation: marquee 70s linear infinite; }
-  .marquee:hover .marquee-track { animation-play-state: paused; }
-  @keyframes marquee { to { translate: -50% 0; } }
 }
 
 /* Selected work */
@@ -421,15 +403,26 @@ body {
 }
 .card-body { display: flex; flex: 1; flex-direction: column; padding-top: var(--space-2); }
 .card h3 { margin: 0; font: 800 20px/1.2 var(--font-heading); letter-spacing: -0.02em; }
-.card h3 a { display: inline-flex; align-items: center; gap: var(--space-2); color: inherit; text-decoration: none; }
-.card h3 a::after { content: ""; position: absolute; inset: 0; }
-.card h3 a:hover { color: var(--red); }
+.card h3 button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.card h3 button::after { content: ""; position: absolute; inset: 0; }
+.card h3 button:hover { color: var(--red); }
 .index-link, .all-row { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; font-weight: 800; color: inherit; text-decoration: none; }
 .index-link:hover, .all-row:hover { color: var(--red); }
 .all-row { width: 100%; margin-top: var(--space-7); padding-block: var(--space-4); border-block: 1px solid var(--border); }
 #work .card { scroll-margin-top: calc(var(--space-9) + var(--space-4)); } /* evidence strip links jump straight to a card */
 .card-role { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
-.card-links { position: relative; display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: auto; padding-top: var(--space-1); font-size: 14px; }
+.card-links { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: auto; padding-top: var(--space-1); font-size: 14px; }
 .card-links a,
 .card-links span { display: inline-flex; align-items: center; gap: var(--space-1); font-weight: 700; line-height: 1.2; }
 .card-links a { color: var(--red); text-decoration: none; }
@@ -677,8 +670,115 @@ main.page { padding-top: calc(var(--space-9) + var(--space-8)); } /* /work: belo
 .socials { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-5); font-weight: 700; }
 .socials a { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 44px; color: var(--surface); text-decoration: none; }
 
-/* Keep the project or filtered catalogue in place beneath the contact card. */
-html:has(.hire-dialog[open]) { overflow: hidden; }
+/* Keep the project or filtered catalogue in place beneath native dialogs. */
+html:has(dialog[open]) { overflow: hidden; }
+.story-dialog {
+  --story-pad: clamp(24px, 3vw, 48px);
+  width: min(1040px, 100% - var(--space-5));
+  max-width: none;
+  max-height: calc(100dvh - var(--space-5));
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--canvas);
+  color: var(--ink);
+}
+.story-dialog[open] { display: flex; flex-direction: column; }
+.story-dialog::backdrop { background: #1b1a1a99; }
+.story-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--story-pad);
+  border-bottom: 1px solid var(--border);
+}
+.story-count {
+  font: 600 13px/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.story-close {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.story-close:hover { background: var(--surface); border-color: var(--ink); }
+.story-scroll { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.story-body {
+  display: grid;
+  grid-template-columns: minmax(260px, 40%) 1fr;
+  gap: var(--story-pad);
+  padding: var(--story-pad);
+}
+.story-identity h2 {
+  margin: var(--space-5) 0 var(--space-2);
+  font: 800 clamp(24px, 2.2vw, 32px) / 1.18 var(--font-heading);
+  letter-spacing: -0.04em;
+}
+.story-byline { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink); }
+.story-stack { margin: var(--space-2) 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.story-question {
+  margin: 0 0 var(--space-5);
+  max-width: 28ch;
+  font: 800 clamp(22px, 2vw, 30px) / 1.2 var(--font-heading);
+  letter-spacing: -0.035em;
+}
+.story-notes dl { margin: 0; display: grid; gap: var(--space-4); }
+.story-notes dt {
+  font: 600 12px/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.story-notes dd { margin: var(--space-1) 0 0; font-size: 15px; line-height: 1.55; color: var(--ink); }
+.story-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) var(--story-pad);
+  border-top: 1px solid var(--border);
+}
+.story-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); font-size: 14px; }
+.story-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  color: var(--red);
+  font-weight: 700;
+  text-decoration: none;
+}
+.story-links a:hover { text-decoration: underline; }
+.story-links span { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-2); font-weight: 600; }
+.story-next {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 800 14px/1 var(--font-body);
+  cursor: pointer;
+}
+.story-next:hover { color: var(--red); }
+.story-next svg { transition: transform var(--t-fast) var(--ease-out); }
+.story-next:hover svg { transform: translateX(3px); }
 .hire-dialog {
   --hire-pad: var(--space-6);
   width: min(456px, 100% - var(--space-5));
@@ -745,7 +845,7 @@ html:has(.hire-dialog[open]) { overflow: hidden; }
 /* Motion. Each effect points the eye at one thing. Time-based, not scroll-linked, so it is not parallax (parallax stays on .hero-art only). */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes rise { from { opacity: 0; translate: 0 24px; } }
-  .hire-dialog[open] { animation: rise var(--t-med) var(--ease-out); }
+  .hire-dialog[open], .story-dialog[open] { animation: rise var(--t-med) var(--ease-out); }
 
   /* Hero load-in follows reading order. */
   .badge, .hero h1 span, .lead, .hero-actions { animation: rise 0.55s var(--ease-out) backwards; }

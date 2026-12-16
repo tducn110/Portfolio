@@ -8,7 +8,7 @@ import { usePhone } from "./usePhone";
 
 const ids = navLinks.map((l) => l.href.split("#")[1]).filter((id): id is string => Boolean(id));
 const keepClear = [
-  ".hero-copy, .hero-meta, .stats, .marquee, .work-head, .card-body, .all-row",
+  ".hero-copy, .hero-meta, .stats, .work-head, .card-body, .all-row",
   ".sticker, .scope, .ticket, .slip, .letter",
   ".process-inner, #about > *, #contact, .site-footer",
   ".page-head, .work-search, .filters, .work-status, .work-group h2, .work-row > *",

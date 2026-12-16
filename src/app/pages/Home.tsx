@@ -1,10 +1,9 @@
-import { useEffect, useLayoutEffect } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { AboutSection } from "../portfolio/AboutSection";
 import { ContactSection } from "../portfolio/ContactSection";
 import { Hero } from "../portfolio/Hero";
 import { ProcessSection } from "../portfolio/ProcessSection";
 import { SiteHeader } from "../portfolio/SiteHeader";
-import { SkillsMarquee } from "../portfolio/SkillsMarquee";
 import { StatsBand } from "../portfolio/StatsBand";
 import { WorkSection } from "../portfolio/WorkSection";
 
@@ -36,6 +35,7 @@ function useReveal() {
 
 // `focus` carries old deep links (/about, /process, /contact) to their section.
 export function Home({ focus }: { focus?: string }) {
+  const [activeCase, setActiveCase] = useState<string | null>(null);
   useReveal();
   useEffect(() => {
     const id = location.hash.slice(1) || focus;
@@ -49,11 +49,10 @@ export function Home({ focus }: { focus?: string }) {
           <SiteHeader />
           <Hero />
         </div>
-        <StatsBand />
+        <StatsBand onOpenCase={setActiveCase} />
       </div>
-      <SkillsMarquee />
       <main>
-        <WorkSection />
+        <WorkSection activeCase={activeCase} onOpenCase={setActiveCase} />
         <ProcessSection />
         <AboutSection />
         <div className="contact-frame">

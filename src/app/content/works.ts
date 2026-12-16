@@ -17,7 +17,8 @@ export type Work = {
   private?: boolean;
   featured?: boolean;
   // One line each, every claim traceable to a repo, report or git history (see ROADMAP.md).
-  case?: { owned: string; decision: string; result: string; limit: string };
+  case?: { question?: string; owned: string; decision: string; result: string; limit: string };
+  links?: { label: string; href: string }[];
 };
 
 export const categories: { id: Category; label: string }[] = [
@@ -36,12 +37,13 @@ export const works: Work[] = [
     name: "Expiry",
     type: "Food inventory and expiry tracking",
     category: "fullstack",
-    period: "Started Oct 2026",
+    period: "Oct 2026 – Present",
     role: "Team Leader",
     stack: ["React", "Node.js", "MySQL", "FastAPI", "Docker"],
     live: "https://expiryapp.vercel.app",
     source: gh("tducn011/expiry"),
     case: {
+      question: "What if the scanner reads the wrong date?",
       owned: "Team leader. Web app, auth and session recovery, shopping list to inventory, CI",
       decision: "Shopping import is atomic: bought items reach inventory in one step or not at all",
       result: "Users photograph a package instead of typing its expiry date: YOLO and CTC OCR, Tesseract fallback, GS1 barcodes",
@@ -53,11 +55,13 @@ export const works: Work[] = [
     name: "CineVerse",
     type: "Movie streaming platform",
     category: "fullstack",
-    period: "Started Oct 2026",
+    period: "Oct 2026 – Present",
     role: "Backend Developer, team of 4",
     stack: ["Rust", "Node.js", "PostgreSQL", "Docker"],
     source: me("ARCHITECT-CHECK"),
+    links: [{ label: "Service tree", href: "https://github.com/tducn110/ARCHITECT-CHECK/tree/v2-microservices-arch/services" }],
     case: {
+      question: "What has to happen before a viewer gets access?",
       owned: "Backend security fixes and deploy routing; reviewed and merged the team's fix PRs",
       decision: "Payment webhook fails closed: timestamped HMAC, constant-time key check, atomic order update",
       result: "7 security fixes in one pass: webhook, entitlement IDOR, JWT secret, session revocation, proxy traversal, search ReDoS, stream-link leak",
@@ -75,6 +79,13 @@ export const works: Work[] = [
     live: "https://finance-for-me-local.vercel.app",
     liveLabel: "App (sign-in required)",
     source: me("Tracker_yourMoney"),
+    case: {
+      question: "How little should it take to log an expense?",
+      owned: "Team lead (3 people): monorepo, backend and 14-table PostgreSQL schema",
+      decision: "Start with the budget: connect each transaction to its wallet and category rather than a standalone spending log",
+      result: "Quick entry uses Gemini to turn a phrase like \"Breakfast 35k\" into a categorized expense",
+      limit: "Deployed app requires sign-in; the project report is public in the source repository",
+    },
     featured: true,
   },
   {
@@ -86,6 +97,13 @@ export const works: Work[] = [
     stack: ["React", "Supabase"],
     live: "https://vnukunsaidwords.vercel.app",
     private: true,
+    case: {
+      question: "How do you make an anonymous wall feel safe?",
+      owned: "Freelance web developer: writing flow, public wall, Supabase data layer and moderation dashboard",
+      decision: "Separate submission from publication so a moderator reviews letters and replies before they appear on the wall",
+      result: "Deployed for a university event: visitors submit anonymously, read approved letters and offer a reply",
+      limit: "Public wall is live; the source repository is private",
+    },
     featured: true,
   },
   {
@@ -119,11 +137,16 @@ export const works: Work[] = [
     name: "ECDR",
     type: "Certified decision reuse for Edge AI",
     category: "ai",
-    period: "Started Oct 2026",
+    period: "Oct 2026 – Present",
     role: "Independent research",
     stack: ["Python", "PyTorch", "LaTeX"],
     source: me("ecdr-sensor-inference"),
+    links: [
+      { label: "Research PDF", href: "https://github.com/tducn110/ecdr-sensor-inference/blob/main/FINAL.pdf" },
+      { label: "Blog (VI)", href: "https://tducn.vercel.app/posts/nghich-ly-thuc-nghiem-ecdr-pha-vo-buoc-truot" },
+    ],
     case: {
+      question: "Can doing less work make a model slower?",
       owned: "I registered 17 methods and evaluated the 15 executable ones on 5,053 test windows. I wrote the 59-page report and 376 tests.",
       decision: "Fail closed: skip inference only when the decision is certified unchanged",
       result: "Exact feature reuse cut MACs by 32% yet ran 5.6x slower on CPU (0.34 to 1.93 ms per query)",
@@ -140,7 +163,12 @@ export const works: Work[] = [
     stack: ["Rust", "WebAssembly", "TypeScript", "PyTorch"],
     live: "https://carogame-five.vercel.app",
     source: me("basicproject"),
+    links: [
+      { label: "Report", href: "https://github.com/tducn110/basicproject/blob/main/BENCHMARK_RUST_VS_TYPESCRIPT.md" },
+      { label: "Raw data", href: "https://github.com/tducn110/basicproject/blob/main/benchmark/results/benchmark_data.json" },
+    ],
     case: {
+      question: "How much faster is the same search in Rust?",
       owned: "Solo project: rules, search engine, benchmark, MCTS and self-play pipeline",
       decision: "Same alpha-beta in both languages, so the speed gap is the runtime, not the algorithm",
       result: "Depth 4: 496,790 nodes in both; Rust 280 ms vs TypeScript 4,729 ms (16.9x)",
